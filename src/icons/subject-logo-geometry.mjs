@@ -207,7 +207,10 @@ const GLYPHS = {
 		R(5, 22, 26, 34, 13) +
 		C(46, 14, 8) +
 		R(33, 22, 26, 34, 13),
-	reportes: R(10, 28, 12, 28, 3.2) + R(26, 12, 12, 44, 3.2) + R(42, 20, 12, 36, 3.2),
+	reportes:
+		R(10, 28, 12, 28, 3.2) +
+		R(26, 12, 12, 44, 3.2) +
+		R(42, 20, 12, 36, 3.2),
 	planeacion: P(
 		'M19 14 H24 V9 A3.5 3.5 0 0 1 27.5 5.5 H36.5 A3.5 3.5 0 0 1 40 9 V14 H45 A5 5 0 0 1 50 19 V53 A5 5 0 0 1 45 58 H19 A5 5 0 0 1 14 53 V19 A5 5 0 0 1 19 14 Z' +
 			rrect(20, 28, 24, 24, 3.2) +
@@ -240,7 +243,8 @@ const GLYPHS = {
 				[11, 56],
 			],
 			4.5,
-		) + 'M24 22 V14.5 A8 8 0 0 1 40 14.5 V22 H34.5 V15 A2.5 2.5 0 0 0 29.5 15 V22 Z',
+		) +
+			'M24 22 V14.5 A8 8 0 0 1 40 14.5 V22 H34.5 V15 A2.5 2.5 0 0 0 29.5 15 V22 Z',
 	),
 };
 
@@ -323,8 +327,8 @@ ${cards}
     <h2>Legibilidad 64 / 32 / 16</h2>
     <div class="size-row">
       ${Object.entries(GLYPHS)
-				.map(
-					([slug, inner]) => `<div class="size-item">
+			.map(
+				([slug, inner]) => `<div class="size-item">
         <div style="display:flex;gap:12px;align-items:end">
           <div>${wrap(slug + '-64', inner).replace('viewBox', 'width="64" height="64" viewBox')}</div>
           <div>${wrap(slug + '-32', inner).replace('viewBox', 'width="32" height="32" viewBox')}</div>
@@ -332,8 +336,8 @@ ${cards}
         </div>
         <span>${slug}</span>
       </div>`,
-				)
-				.join('\n')}
+			)
+			.join('\n')}
     </div>
   </div>
 </body>
@@ -349,7 +353,10 @@ const repo = join(here, '../../../..');
 const outDir = join(repo, 'docs/subject-logos');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'preview.html'), html);
-writeFileSync(join(here, 'subject-logo-glyphs.json'), JSON.stringify(GLYPHS, null, '\t') + '\n');
+writeFileSync(
+	join(here, 'subject-logo-glyphs.json'),
+	JSON.stringify(GLYPHS, null, '\t') + '\n',
+);
 
 const fe_path = join(
 	repo,
@@ -364,9 +371,16 @@ const fe_block =
 	fe_lines.join('\n') +
 	'\n};\n';
 const fe_src = readFileSync(fe_path, 'utf8');
-const fe_start = fe_src.indexOf('export const SUBJECT_GLYPHS: Record<string, string> = {');
+const fe_start = fe_src.indexOf(
+	'export const SUBJECT_GLYPHS: Record<string, string> = {',
+);
 const fe_end = fe_src.indexOf('\nexport const SUBJECT_LOGO_SLUGS', fe_start);
-if (fe_start < 0 || fe_end < 0) throw new Error('frontend SUBJECT_GLYPHS block not found');
+if (fe_start < 0 || fe_end < 0)
+	throw new Error('frontend SUBJECT_GLYPHS block not found');
 const fe_next = fe_src.slice(0, fe_start) + fe_block + fe_src.slice(fe_end);
 writeFileSync(fe_path, fe_next);
-console.log('wrote', Object.keys(GLYPHS).length, 'glyphs + preview + kit json + frontend ts');
+console.log(
+	'wrote',
+	Object.keys(GLYPHS).length,
+	'glyphs + preview + kit json + frontend ts',
+);
