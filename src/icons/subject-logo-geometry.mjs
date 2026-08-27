@@ -2,6 +2,7 @@
  * Authoring source for subject catalog logos (64×64 filled marks).
  * Run: bun modular/kit/src/icons/subject-logo-geometry.mjs
  * See docs/subject-logos/README.md
+ * Principios: docs/subject-logos/pictogram-principles.md
  */
 const r2 = (n) => Math.round(n * 100) / 100;
 
@@ -102,41 +103,64 @@ function roundedPlus(cx, cy, arm, bar, rad) {
 	].join('');
 }
 
+const CUTOUT = 5;
+
+function wheel(cx, cy, r = 7.4, hub = 3) {
+	return P(circle(cx, cy, r) + circle(cx, cy, hub));
+}
+
+function rrectOutset(x, y, w, h, r, pad = CUTOUT) {
+	return rrect(x - pad, y - pad, w + 2 * pad, h + 2 * pad, r + pad);
+}
+
+function person(cx, yTop) {
+	const hr = 7.4;
+	const headCy = yTop + hr;
+	const bodyY = headCy + hr + 1.6;
+	return circle(cx, headCy, hr) + rrect(cx - 12, bodyY, 24, 28, 11);
+}
+
+function personOutset(cx, yTop, pad = CUTOUT) {
+	const hr = 7.4;
+	const headCy = yTop + hr;
+	const bodyY = headCy + hr + 1.6;
+	return (
+		circle(cx, headCy, hr + pad) +
+		rrect(cx - 12 - pad, bodyY - pad, 24 + 2 * pad, 28 + 2 * pad, 11 + pad)
+	);
+}
+
 const P = (d) => `<path d="${d}"/>`;
 const R = (x, y, w, h, rx) =>
 	`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const C = (cx, cy, rad) => `<circle cx="${cx}" cy="${cy}" r="${rad}"/>`;
 
 const GLYPHS = {
-	almacen: P(
-		roundedPolygon(
-			[
-				[8, 24],
-				[32, 8],
-				[56, 24],
-				[56, 56],
-				[8, 56],
-			],
-			3.5,
-		) +
-			rrect(15, 33, 13, 23, 3) +
-			rrect(36, 33, 13, 23, 3) +
-			rrect(29, 15, 6, 8, 1.4),
+	almacen:
+		P(
+			rrect(20, 8, 36, 26, 3.5) +
+				rrect(30, 15, 16, 5, 1.8) +
+				rrectOutset(8, 30, 36, 26, 3.5),
+		) + P(rrect(8, 30, 36, 26, 3.5) + rrect(18, 38, 16, 5, 1.8)),
+	configuracion: P(
+		gear({
+			teeth: 8,
+			rTip: 26,
+			rRoot: 18,
+			rHole: 9.2,
+			tipRatio: 0.36,
+			tipR: 2.4,
+		}),
 	),
-	configuracion:
-		P(circle(32, 32, 17.2) + circle(32, 32, 9.4)) +
-		[0, 60, 120, 180, 240, 300]
-			.map(
-				(deg) =>
-					`<rect x="27" y="5.5" width="10" height="13.5" rx="2.2" transform="rotate(${deg} 32 32)"/>`,
-			)
-			.join(''),
-	'configuraciones-de-vista':
-		R(8, 8, 22, 22, 4.5) +
-		R(34, 8, 22, 22, 4.5) +
-		R(8, 34, 22, 22, 4.5) +
-		R(34, 34, 22, 22, 4.5),
-	'control-hospitalario': P(roundedPlus(32, 32, 24, 8, 3.5)),
+	'configuraciones-de-vista': P(
+		rrect(8, 8, 48, 48, 4.5) +
+			rrect(12, 12, 15, 40, 2.5) +
+			rrect(32, 12, 20, 17, 2.5) +
+			rrect(32, 34, 20, 18, 2.5),
+	),
+	'control-hospitalario': P(
+		circle(32, 32, 26) + roundedPlus(32, 32, 15, 5.5, 2.5),
+	),
 	'control-emergencias': P(
 		roundedPolygon(
 			[
@@ -146,94 +170,104 @@ const GLYPHS = {
 			],
 			5,
 		) +
-			rrect(29, 22, 6, 16, 2) +
-			circle(32, 45.5, 3.2),
+			rrect(29, 21, 6, 17, 2) +
+			circle(32, 45.5, 3.4),
 	),
 	'control-escolar':
 		P(
 			roundedPolygon(
 				[
-					[6, 28],
-					[32, 12],
-					[58, 28],
-					[32, 44],
+					[32, 8],
+					[58, 26],
+					[32, 38],
+					[6, 26],
 				],
-				2.4,
+				2.6,
 			),
 		) +
-		P('M20 45 C22 54 42 54 44 45 L32 52 Z') +
-		R(58, 30, 4, 14, 1.5) +
-		C(60, 48, 3.2),
-	'control-municipal': P(
-		roundedPolygon(
-			[
-				[10, 56],
-				[10, 26],
-				[32, 8],
-				[54, 26],
-				[54, 56],
-			],
-			2.8,
+		R(50, 26, 5.2, 16, 2.4) +
+		C(52.6, 46, 4.6),
+	'control-municipal':
+		P(
+			rrect(8, 26, 48, 30, 3.2) +
+				rrect(12, 32, 8, 10, 1.8) +
+				rrect(27, 38, 10, 12, 2) +
+				rrect(44, 32, 8, 10, 1.8),
 		) +
-			rrect(16, 30, 8, 18, 1.6) +
-			rrect(28, 30, 8, 26, 1.6) +
-			rrect(40, 30, 8, 18, 1.6),
-	),
+		P(
+			roundedPolygon(
+				[
+					[22, 14],
+					[32, 6],
+					[42, 14],
+				],
+				2.2,
+			),
+		) +
+		P(rrect(24, 12, 16, 16, 2.5) + circle(32, 18, 4)),
 	'dispositivos-fisicos':
 		P(rrect(8, 8, 48, 34, 5) + rrect(12, 12, 40, 26, 2.5)) +
 		R(28, 42, 8, 6, 1.6) +
 		R(18, 48, 28, 6, 2.5),
 	'facturacion-electronica': P(
-		'M14 8 H37 L52 23 V54 A4 4 0 0 1 48 58 H14 A4 4 0 0 1 10 54 V12 A4 4 0 0 1 14 8 Z' +
-			'M37 8 V23 H52 Z' +
-			rrect(18, 32, 26, 4.5, 2.2) +
-			rrect(18, 41, 20, 4.5, 2.2) +
-			rrect(18, 50, 14, 4.5, 2.2),
+		'M14 8 H36 L52 24 V54 A4 4 0 0 1 48 58 H14 A4 4 0 0 1 10 54 V12 A4 4 0 0 1 14 8 Z' +
+			rrect(16, 30, 24, 5, 2.2) +
+			rrect(16, 39, 20, 5, 2.2) +
+			rrect(16, 48, 14, 5, 2.2),
 	),
 	logistica:
-		P(rrect(6, 16, 34, 26, 3.5)) +
-		P(rrect(38, 22, 20, 20, 3.5) + rrect(42, 26, 11, 8, 2)) +
-		P(circle(16, 47, 7.2) + circle(16, 47, 2.8)) +
-		P(circle(46, 47, 7.2) + circle(46, 47, 2.8)),
+		P(rrect(6, 12, 34, 30, 3.5) + circle(16, 47, 7.4)) +
+		P(
+			rrect(38, 20, 20, 22, 3.5) +
+				rrect(42, 24, 12, 9, 2) +
+				circle(48, 47, 7.4),
+		) +
+		wheel(16, 47) +
+		wheel(48, 47),
 	pos:
 		P(
 			rrect(15, 6, 34, 38, 6) +
 				rrect(19, 10, 26, 20, 3) +
 				rrect(21, 34, 22, 3.6, 1.6),
 		) + R(21, 48, 22, 10, 3.5),
-	pagos: C(42, 26, 14.5) + C(23, 38, 14.5),
-	rh:
-		C(18, 14, 8) +
-		R(5, 22, 26, 34, 13) +
-		C(46, 14, 8) +
-		R(33, 22, 26, 34, 13),
+	pagos: P(
+		rrect(6, 16, 52, 32, 5) +
+			rrect(10, 22, 44, 7, 1.5) +
+			rrect(12, 36, 11, 8, 1.8),
+	),
+	rh: P(person(18, 8) + personOutset(40, 8)) + P(person(40, 8)),
 	reportes:
-		R(10, 28, 12, 28, 3.2) +
-		R(26, 12, 12, 44, 3.2) +
-		R(42, 20, 12, 36, 3.2),
-	planeacion: P(
-		'M19 14 H24 V9 A3.5 3.5 0 0 1 27.5 5.5 H36.5 A3.5 3.5 0 0 1 40 9 V14 H45 A5 5 0 0 1 50 19 V53 A5 5 0 0 1 45 58 H19 A5 5 0 0 1 14 53 V19 A5 5 0 0 1 19 14 Z' +
-			rrect(20, 28, 24, 24, 3.2) +
-			'M26 41 L30.2 45.4 L40.2 33.2 L37.2 30.6 L30.2 39.4 L28.4 37.6 Z',
-	),
+		R(10, 30, 11, 26, 3) +
+		R(26.5, 14, 11, 42, 3) +
+		R(43, 22, 11, 34, 3) +
+		R(8, 51, 48, 5, 2),
+	planeacion:
+		P(
+			rrect(12, 10, 40, 46, 4.5) +
+				rrect(17, 22, 30, 7, 2) +
+				rrect(17, 33, 30, 5, 2) +
+				rrect(17, 42, 22, 5, 2),
+		) +
+		R(20, 6, 7, 11, 2.5) +
+		R(37, 6, 7, 11, 2.5),
 	'tableros-dinamicos':
-		R(8, 8, 22, 28, 4.5) +
-		R(34, 8, 22, 16, 4.5) +
-		R(8, 40, 22, 16, 4.5) +
-		R(34, 28, 22, 28, 4.5),
-	turnos: P(
-		circle(32, 32, 26) +
-			circle(32, 32, 19.2) +
-			rrect(30, 16, 4, 17, 2) +
-			'M32 32 L44 40.2 L41.4 43.8 L29.2 34.6 Z',
-	),
+		R(8, 8, 22, 28, 4) +
+		R(35, 8, 21, 16, 4) +
+		R(8, 41, 22, 15, 4) +
+		R(35, 29, 21, 27, 4),
+	turnos:
+		P(circle(32, 32, 26) + circle(32, 32, 18.4)) +
+		R(29.8, 15, 4.4, 18.5, 2.1) +
+		P('M32 32 L45 40.6 L42 44.2 L28.8 34.6 Z'),
 	vehiculos:
 		P(
-			'M8 38 C10 28 16 18 30 16 H42 C50 16 54 22 56 30 L58 38 V42 H8 Z' +
-				rrect(20, 20, 26, 12, 2.4),
+			'M8 42C8 36 10 30 16 26L22 18C24 14 27 13 30 13H46C50 13 53 16 55 22L58 34V42H8Z' +
+				rrect(28, 16, 20, 10, 2.2) +
+				circle(18, 46.5, 7.4) +
+				circle(47, 46.5, 7.4),
 		) +
-		P(circle(18, 47, 7.2) + circle(18, 47, 2.8)) +
-		P(circle(48, 47, 7.2) + circle(48, 47, 2.8)),
+		wheel(18, 46.5) +
+		wheel(47, 46.5),
 	ventas: P(
 		roundedPolygon(
 			[
