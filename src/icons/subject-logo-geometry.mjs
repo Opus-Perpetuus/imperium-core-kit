@@ -323,7 +323,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Logos de súbditos</title>
+<title>Logos de apps</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 2rem; }
@@ -351,7 +351,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body class="light">
   <div class="header">
-    <h1>Logos de súbditos</h1>
+    <h1>Logos de apps</h1>
     <button class="toggle" onclick="document.body.classList.toggle('dark'); document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';">🌙 Dark</button>
   </div>
   <div class="grid">
