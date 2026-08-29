@@ -13,7 +13,7 @@ describe('subject SVG logo registry', () => {
 		const slugs = (
 			catalog as { subjects: Array<{ slug: string }> }
 		).subjects.map((s) => s.slug);
-		expect(slugs.length).toBe(19);
+		expect(slugs.length).toBe(20);
 		for (const slug of slugs) {
 			expect(
 				SUBJECT_SLUGS.includes(slug as (typeof SUBJECT_SLUGS)[number]),

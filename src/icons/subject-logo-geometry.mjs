@@ -280,6 +280,24 @@ const GLYPHS = {
 		) +
 			'M24 22 V14.5 A8 8 0 0 1 40 14.5 V22 H34.5 V15 A2.5 2.5 0 0 0 29.5 15 V22 Z',
 	),
+	tienda:
+		P(
+			roundedPolygon(
+				[
+					[8, 14],
+					[56, 14],
+					[60, 24],
+					[4, 24],
+				],
+				2.4,
+			),
+		) +
+		P(
+			rrect(8, 24, 48, 32, 3.2) +
+				rrect(26, 38, 12, 18, 2) +
+				rrect(13, 30, 10, 8, 1.8) +
+				rrect(41, 30, 10, 8, 1.8),
+		),
 };
 
 function wrap(slug, inner) {
@@ -307,6 +325,7 @@ const labels = {
 	turnos: 'Turnos',
 	vehiculos: 'Vehículos',
 	ventas: 'Ventas',
+	tienda: 'Tienda',
 };
 
 const cards = Object.entries(GLYPHS)

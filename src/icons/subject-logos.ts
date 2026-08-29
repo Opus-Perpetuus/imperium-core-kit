@@ -30,6 +30,7 @@ export const SUBJECT_SLUGS = [
 	'turnos',
 	'vehiculos',
 	'ventas',
+	'tienda',
 ] as const;
 
 export type SubjectSlug = (typeof SUBJECT_SLUGS)[number];
