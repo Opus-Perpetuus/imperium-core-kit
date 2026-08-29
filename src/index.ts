@@ -10,6 +10,7 @@
 
 export * from './api/envelope.js';
 export * from './auth/types.js';
+export * from './auth/principal.js';
 export * from './contrast/pick-readable-text-color.js';
 export * from './descriptors/api-data-source.js';
 export * from './descriptors/ui-descriptor.js';

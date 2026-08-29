@@ -2,6 +2,7 @@
 //   #region LANDING DOCUMENT (pure default / apply / sanitize)
 // (o-----------------------------------------------------------\/-----o)
 
+import { PUBLIC_SESSION_START_PATH } from "../auth/principal.js";
 import {
   plan_ui_node,
   validate_page_descriptor,
@@ -49,7 +50,7 @@ export function default_home_document(): Record<string, unknown> {
             {
               component: "nox.button",
               text: "Entrar",
-              props: { href: "/login" },
+              props: { href: `/${PUBLIC_SESSION_START_PATH}` },
             },
           ],
         },
