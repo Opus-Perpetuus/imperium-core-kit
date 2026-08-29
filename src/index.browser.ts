@@ -13,6 +13,7 @@ export * from './auth/types.js';
 export * from './contrast/pick-readable-text-color.js';
 export * from './descriptors/api-data-source.js';
 export * from './descriptors/ui-descriptor.js';
+export * from './descriptors/landing.js';
 export * from './descriptors/feature-shell.js';
 // Kirtexto is DOM-free by design (the purifier is injected), so the whole
 // pipeline is safe to ship to the browser.

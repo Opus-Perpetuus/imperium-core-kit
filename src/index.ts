@@ -13,6 +13,7 @@ export * from './auth/types.js';
 export * from './contrast/pick-readable-text-color.js';
 export * from './descriptors/api-data-source.js';
 export * from './descriptors/ui-descriptor.js';
+export * from './descriptors/landing.js';
 export * from './descriptors/feature-shell.js';
 export * from './html/html-profile.js';
 export * from './html/normalize-html.js';
