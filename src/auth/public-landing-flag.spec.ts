@@ -13,13 +13,13 @@ describe("is_public_landing_enabled", () => {
     expect(is_public_landing_enabled(false)).toBe(false);
   });
 
-  test("ausente o ilegible conserva el default (landing visible)", () => {
+  test("ausente o ilegible conserva el default (landing oculta)", () => {
     expect(is_public_landing_enabled(undefined)).toBe(
       PUBLIC_LANDING_ENABLED_DEFAULT,
     );
     expect(is_public_landing_enabled(null)).toBe(PUBLIC_LANDING_ENABLED_DEFAULT);
     expect(is_public_landing_enabled("")).toBe(PUBLIC_LANDING_ENABLED_DEFAULT);
-    expect(PUBLIC_LANDING_ENABLED_DEFAULT).toBe(true);
+    expect(PUBLIC_LANDING_ENABLED_DEFAULT).toBe(false);
   });
 
   test("cadenas SI/NO y JSON de booleanos", () => {
@@ -36,7 +36,7 @@ describe("public_landing_configuration_seed", () => {
     expect(seed._ref).toBe(PUBLIC_LANDING_ENABLED_REF);
     expect(seed.type).toBe(PUBLIC_LANDING_ENABLED_TYPE);
     expect(seed.type).toBe("switch");
-    expect(seed.value).toBe(true);
+    expect(seed.value).toBe(false);
     expect(typeof seed.value).toBe("boolean");
     expect(seed.is_system).toBe(true);
   });

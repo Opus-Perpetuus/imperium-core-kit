@@ -10,10 +10,10 @@ export const PUBLIC_LANDING_ENABLED_REF =
 export const PUBLIC_LANDING_ENABLED_TYPE = "switch";
 
 /**
- * Missing or unreadable values keep the landing visible so existing tenants
- * are not bounced to login until an admin turns the switch off.
+ * Missing or unreadable values hide the landing (root goes to login).
+ * An admin turns the switch on when the public page is ready.
  */
-export const PUBLIC_LANDING_ENABLED_DEFAULT = true;
+export const PUBLIC_LANDING_ENABLED_DEFAULT = false;
 
 /**
  * Coerce a configuration `value` (boolean, 0/1, or SI/NO-like string) to the
