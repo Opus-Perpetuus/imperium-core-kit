@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { define_module, define_routes } from "./define-module.js";
-import { define_kirlet, define_subject } from "../index.js";
+import { define_app, define_kirlet, define_subject } from "../index.js";
 
 function notes_module(opts?: {
   page_public?: "anonymous";
@@ -96,6 +96,7 @@ describe("define_kirlet public opt-in", () => {
 describe("define_subject public opt-in", () => {
   test("is the same authoring entry as define_kirlet", () => {
     expect(define_subject).toBe(define_kirlet);
+    expect(define_app).toBe(define_subject);
     const def = define_subject({
       id: "SUBJECT-notes",
       name: "Notas",

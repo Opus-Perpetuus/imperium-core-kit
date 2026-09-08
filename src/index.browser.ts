@@ -4,7 +4,7 @@
 
 /**
  * Browser / Angular UI surface of the kit.
- * Omits Node-only modules (`kirlet/identity` HMAC via node:crypto).
+ * Omits Node-only modules (identity HMAC via node:crypto).
  * Types + pure `kirlet_identity_can` remain available.
  */
 

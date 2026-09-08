@@ -3,7 +3,7 @@
 // (o-----------------------------------------------------------\/-----o)
 
 /**
- * Full kit surface for Node (API, kirlets, tests).
+ * Full kit surface for Node (API, Imperium apps, tests).
  * Browser / Angular UI must import via path alias to `index.browser.ts`
  * so `node:crypto` identity is never pulled into the client graph.
  */
@@ -45,10 +45,23 @@ export * from './kirlet/define-kirlet.js';
 export * from './kirlet/serve.js';
 export {
   define_kirlet as define_subject,
+  define_kirlet as define_app,
 } from './kirlet/define-kirlet.js';
 export {
   serve_kirlet as serve_subject,
+  serve_kirlet as serve_app,
+  create_kirlet_test_context as create_subject_test_context,
 } from './kirlet/serve.js';
+export {
+  assert_kirlet_conformance as assert_subject_conformance,
+} from './kirlet/conformance.js';
+export type {
+  KirletTableDecl as SubjectTableDecl,
+  KirletColumnDecl as SubjectColumnDecl,
+  KirletSchemaBundle as SubjectSchemaBundle,
+} from './kirlet/schema.js';
+export type { KirletPageDecl as SubjectPageDecl } from './kirlet/define-module.js';
+export { KirletDataClient as SubjectDataClient } from './kirlet/data-client.js';
 export * from './kirlet/conformance.js';
 export * from './kirlet/widgets.js';
 export * from './platform/realms.js';
