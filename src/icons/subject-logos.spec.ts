@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import catalog from '../../../catalog.json';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
 	SUBJECT_SLUGS,
 	is_subject_logo_ref,
@@ -8,11 +10,23 @@ import {
 	subject_logo_svg,
 } from './subject-logos.ts';
 
-describe('subject SVG logo registry', () => {
+/**
+ * Catálogo del monorepo. La copia `vendor/kit` de cada app no lo tiene (ni el
+ * front): ahí este spec no aplica y se salta entero.
+ */
+const CATALOG_PATH = join(
+	dirname(fileURLToPath(import.meta.url)),
+	'../../../catalog.json',
+);
+const catalog = existsSync(CATALOG_PATH)
+	? (JSON.parse(readFileSync(CATALOG_PATH, 'utf8')) as {
+			subjects: Array<{ slug: string }>;
+		})
+	: null;
+
+describe.skipIf(!catalog)('subject SVG logo registry', () => {
 	test('every catalog L1 slug resolves to an SVG', () => {
-		const slugs = (
-			catalog as { subjects: Array<{ slug: string }> }
-		).subjects.map((s) => s.slug);
+		const slugs = catalog!.subjects.map((s) => s.slug);
 		expect(slugs.length).toBe(20);
 		for (const slug of slugs) {
 			expect(
