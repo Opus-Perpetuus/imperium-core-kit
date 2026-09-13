@@ -72,3 +72,29 @@ describe("parse_ui_action", () => {
     );
   });
 });
+
+describe("parse_ui_action (forma plana)", () => {
+  test("acepta action/method sobre las props, como las páginas de Kirel", () => {
+    const action = parse_ui_action({
+      action: "api://store/cart/items",
+      method: "POST",
+    });
+    expect(action).not.toBeNull();
+    expect(action!.method).toBe("POST");
+    expect(action!.path).toBe("store/cart/items");
+  });
+
+  test("`invoke` manda cuando vienen las dos", () => {
+    const action = parse_ui_action({
+      action: "api://store/viejo",
+      method: "DELETE",
+      invoke: { method: "POST", action: "api://store/nuevo" },
+    })!;
+    expect(action.method).toBe("POST");
+    expect(action.path).toBe("store/nuevo");
+  });
+
+  test("un nodo con solo href sigue sin ser acción", () => {
+    expect(parse_ui_action({ href: "/tienda/carrito" })).toBeNull();
+  });
+});
