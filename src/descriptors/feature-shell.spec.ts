@@ -123,4 +123,12 @@ describe("feature-shell", () => {
     const q = parse_list_query(new URLSearchParams("sort=1"));
     expect(q.sort).toBeUndefined();
   });
+
+  test("campoSort vacío tampoco: es la primera carga de cualquier lista", () => {
+    // view-list manda `campoSort=` vacío con `sort=-1` hasta que el usuario
+    // toca una columna. Si esto empezara a devolver ":asc", el CRUD se quedaría
+    // sin ORDER BY y la paginación repetiría y perdería filas.
+    const q = parse_list_query(new URLSearchParams("campoSort=&sort=-1"));
+    expect(q.sort).toBeUndefined();
+  });
 });
