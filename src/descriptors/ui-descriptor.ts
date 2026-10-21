@@ -248,6 +248,8 @@ export const NOX_UI_MVP_RENDER_IDS: readonly NoxUiComponentId[] = [
   "nox.input-date",
   "nox.input-menu",
   "nox.input-number",
+  "nox.input-operacion",
+  "nox.input-scanner",
   "nox.input-textarea",
   "nox.input-json",
   "nox.input-checkbox",
