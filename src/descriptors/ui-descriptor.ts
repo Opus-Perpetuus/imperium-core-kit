@@ -43,6 +43,8 @@ export type NoxUiComponentId =
   | "nox.input-textarea"
   | "nox.input-json"
   | "nox.input-number"
+  | "nox.input-operacion"
+  | "nox.input-scanner"
   | "nox.input-date"
   | "nox.input-checkbox"
   | "nox.input-hidden"
@@ -152,6 +154,8 @@ export const NOX_UI_COMPONENT_ALLOWLIST: readonly NoxUiComponentId[] = [
   "nox.input-textarea",
   "nox.input-json",
   "nox.input-number",
+  "nox.input-operacion",
+  "nox.input-scanner",
   "nox.input-date",
   "nox.input-checkbox",
   "nox.input-hidden",
