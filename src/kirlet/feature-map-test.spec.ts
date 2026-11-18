@@ -95,9 +95,9 @@ describe("feature_map_test en la app", () => {
       tables: [{ name: "notes", columns: [{ name: "id", type: "text", primaryKey: true }] }],
     });
     const create = stmts.find((s) => s.startsWith("CREATE TABLE"))!;
-    expect(create).toContain('"feature_map_test" BOOLEAN NOT NULL DEFAULT false');
+    expect(create).toContain("\"feature_map_test\" BOOLEAN NOT NULL DEFAULT COALESCE(current_setting('imperium.feature_map_test', true) = 'on', false)");
     expect(stmts).toContain(
-      'ALTER TABLE "subject_demo"."notes" ADD COLUMN IF NOT EXISTS "feature_map_test" BOOLEAN NOT NULL DEFAULT false',
+      `ALTER TABLE "subject_demo"."notes" ADD COLUMN IF NOT EXISTS "feature_map_test" BOOLEAN NOT NULL DEFAULT COALESCE(current_setting('imperium.feature_map_test', true) = 'on', false)`,
     );
   });
 
