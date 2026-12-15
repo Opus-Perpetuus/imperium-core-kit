@@ -34,6 +34,8 @@ export const SUBJECT_SLUGS = [
 	'database-manager',
 	'herramientas',
 	'restaurante',
+	'ingresos',
+	'tramites',
 ] as const;
 
 export type SubjectSlug = (typeof SUBJECT_SLUGS)[number];
