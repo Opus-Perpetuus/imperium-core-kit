@@ -1,7 +1,7 @@
 {
 	"resumen": {
-		"iconos": 1470,
-		"nucleo": 337,
+		"iconos": 1471,
+		"nucleo": 338,
 		"con_avisos": 248,
 		"por_fuente": {
 			"bootstrap": 662,
@@ -837,6 +837,7 @@
 		"image-circle": {"keyline":"circulo","escala":0.98,"caja":[6,6,58,58],"grosor_p05":5.25,"hueco_p05":4.5,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":1,"bordes_ajustados":0,"bordes_en_2u":0,"bordes_rectos":0},
 		"image-stack": {"keyline":"cuadrado","escala":1.07,"caja":[8,8,56,56],"grosor_p05":5,"hueco_p05":2.5,"radios_normalizados":2,"esquinas_curvas_sin_normalizar":1,"bordes_ajustados":3,"bordes_en_2u":7,"bordes_rectos":10},
 		"images": {"keyline":"cuadrado","escala":0.75,"caja":[8,10,56,52],"grosor_p05":3,"hueco_p05":2.5,"radios_normalizados":4,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":8,"bordes_en_2u":6,"bordes_rectos":11},
+		"imperium": {"keyline":"vertical","escala":0.06139,"caja":[8.6,6,55.4,58],"silueta_oficial":true,"subtrazos":17},
 		"inbox": {"keyline":"horizontal","escala":0.81,"caja":[6,14,58,47],"grosor_p05":3,"hueco_p05":2,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":4,"bordes_en_2u":3,"bordes_rectos":5},
 		"inboxes": {"keyline":"cuadrado","escala":0.75,"caja":[8,7,56,55],"grosor_p05":3.75,"hueco_p05":2.25,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":0,"bordes_en_2u":5,"bordes_rectos":8},
 		"indent": {"keyline":"horizontal","escala":1.3,"caja":[6,11,58,52],"grosor_p05":4.5,"hueco_p05":null,"radios_normalizados":1,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":3,"bordes_en_2u":2,"bordes_rectos":4},

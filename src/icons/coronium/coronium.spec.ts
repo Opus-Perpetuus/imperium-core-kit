@@ -15,7 +15,8 @@ import {
 	resolve_coronium_icon,
 	set_coronium_sprite_url,
 } from './coronium-icon.js';
-import { coronium_logo_svg, define_coronium_logo_element, has_coronium_logo, CORONIUM_LOGO_APPS } from './coronium-logo.js';
+import { coronium_logo_svg, define_coronium_logo_element, has_coronium_logo, CORONIUM_LOGO_APPS, CORONIUM_LOGO_MARCAS } from './coronium-logo.js';
+import logo_glyphs from '../coronium-logo-glyphs.json';
 import { NOX_ICON_NAMES } from '../icon-names.js';
 import * as kit from '../../index.js';
 import * as kit_browser from '../../index.browser.js';
@@ -186,6 +187,121 @@ describe('coronium-logo: contrato con/sin contenedor', () => {
 		expect(sin).toContain('data-variant="sin-contenedor"');
 		expect(sin).toContain('var(--imperium-primary)');
 		expect(coronium_logo_svg('no-existe')).toContain('data-coronium-missing="no-existe"');
+	});
+});
+
+describe('corona de Imperium (#501): coronium-logo y coronium-icon', () => {
+	const official = readFileSync(join(import.meta.dir, '../../../../../frontend/src/assets/images/IMPERIUMsic_crown_logo.svg'), 'utf8');
+	const official_d = /<path\b[^>]*\sd="([^"]+)"/.exec(official)![1]!;
+	const pts = (d: string) => [...d.matchAll(/(-?\d*\.?\d+)[ ,](-?\d*\.?\d+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+	const box = (p: ReadonlyArray<readonly [number, number]>) => [
+		Math.min(...p.map((q) => q[0])),
+		Math.min(...p.map((q) => q[1])),
+		Math.max(...p.map((q) => q[0])),
+		Math.max(...p.map((q) => q[1])),
+	];
+	const glyph_d = (inner: string) => /d="([^"]+)"/.exec(inner)![1]!;
+	const sprite = read('coronium-sprite.svg');
+	const symbol = /<symbol id="ci-imperium" viewBox="0 0 64 64">(.*?)<\/symbol>/.exec(sprite)?.[1] ?? '';
+
+	/** Misma silueta: cada punto es el oficial con una sola escala uniforme y traslación (tolerancia de redondeo 0.01 u). */
+	const same_silhouette = (d: string, lo: number, hi: number) => {
+		const src = pts(official_d);
+		const out = pts(d);
+		expect(out.length).toBe(src.length);
+		expect((d.match(/M/g) ?? []).length).toBe((official_d.match(/M/g) ?? []).length);
+		const [x0, y0, x1, y1] = box(src);
+		const s = (hi - lo) / Math.max(x1! - x0!, y1! - y0!);
+		const cx = (x0! + x1!) / 2, cy = (y0! + y1!) / 2;
+		for (let i = 0; i < src.length; i++) {
+			expect(Math.abs(out[i]![0] - (32 + (src[i]![0] - cx) * s))).toBeLessThanOrEqual(0.006);
+			expect(Math.abs(out[i]![1] - (32 + (src[i]![1] - cy) * s))).toBeLessThanOrEqual(0.006);
+		}
+		const [a, b, c, e] = box(out);
+		expect([b, e]).toEqual([lo, hi]); // lado mayor (alto) justo en el área viva, en múltiplos de 2 u
+		expect(Math.abs((a! + c!) / 2 - 32)).toBeLessThanOrEqual(0.01); // centrada
+		expect(a!).toBeGreaterThanOrEqual(lo);
+		expect(c!).toBeLessThanOrEqual(hi);
+	};
+
+	test('coronium-logo app="imperium": las dos variantes, con la silueta oficial', () => {
+		expect(CORONIUM_LOGO_MARCAS).toContain('imperium');
+		expect((CORONIUM_LOGO_APPS as readonly string[]).includes('imperium')).toBe(false); // no es app del catálogo
+		expect(has_coronium_logo('imperium', 'con-contenedor')).toBe(true);
+		expect(has_coronium_logo('imperium', 'sin-contenedor')).toBe(true);
+		same_silhouette(glyph_d(logo_glyphs.sin_contenedor.imperium), 6, 58);
+		same_silhouette(glyph_d(logo_glyphs.con_contenedor.imperium), 10, 54);
+		const con = coronium_logo_svg('imperium', { variant: 'con-contenedor', label: 'Imperium' });
+		const sin = coronium_logo_svg('imperium');
+		expect(con).toContain('data-app="imperium"');
+		expect(con).toContain('data-variant="con-contenedor"');
+		expect(con).toContain('<title>Imperium</title>');
+		expect(sin).toContain('data-variant="sin-contenedor"');
+		expect(sin).toContain('fill-rule="evenodd"'); // contraformas como en el SVG oficial
+		expect(sin).not.toContain('data-coronium-missing');
+		expect(sin).toContain('var(--imperium-primary)');
+	});
+
+	test('coronium-icon name="imperium": en el sprite (y en el núcleo), color del texto', () => {
+		expect(is_coronium_icon_name('imperium')).toBe(true);
+		expect(resolve_coronium_icon('imperium')).toBe('imperium');
+		expect(resolve_coronium_icon('ci-imperium')).toBe('imperium');
+		expect(CORONIUM_CORE_ICON_NAMES).toContain('imperium');
+		expect(read('coronium-sprite-core.svg')).toContain('<symbol id="ci-imperium"');
+		expect(symbol).toContain('fill-rule="evenodd"');
+		expect(symbol).not.toMatch(/fill="|stroke|transform=|#[0-9a-fA-F]{3,6}\b/);
+		same_silhouette(glyph_d(symbol), 6, 58);
+		const svg = coronium_icon_svg('imperium', { size: 'lg', label: 'Imperium' });
+		expect(svg).toContain('fill="currentColor"');
+		expect(svg).toContain('<use href="#ci-imperium"/>');
+		expect(svg).not.toContain('data-coronium-missing');
+		const meta = JSON.parse(read('coronium-icons.json')).iconos.imperium;
+		expect(meta.fuente).toBe('imperium:frontend/src/assets/images/IMPERIUMsic_crown_logo.svg');
+		expect(read('NOTICE')).toContain('imperium ← frontend/src/assets/images/IMPERIUMsic_crown_logo.svg');
+	});
+
+	test('custom elements: <coronium-logo app="imperium"> y <coronium-icon name="imperium">', () => {
+		const reg = new Map<string, new () => any>();
+		const g = globalThis as any;
+		g.customElements = { get: (n: string) => reg.get(n), define: (n: string, c: any) => reg.set(n, c) };
+		g.HTMLElement = class {
+			attrs = new Map<string, string>();
+			innerHTML = '';
+			isConnected = true;
+			getAttribute(n: string) {
+				return this.attrs.get(n) ?? null;
+			}
+			hasAttribute(n: string) {
+				return this.attrs.has(n);
+			}
+			removeAttribute(n: string) {
+				this.attrs.delete(n);
+			}
+		};
+		try {
+			define_coronium_icon_element();
+			define_coronium_logo_element();
+			const icon = new (reg.get('coronium-icon')!)();
+			icon.attrs.set('name', 'imperium');
+			icon.connectedCallback();
+			expect(icon.innerHTML).toContain('#ci-imperium');
+			for (const [attr, variant] of [['contenedor', 'con-contenedor'], ['', 'sin-contenedor']] as const) {
+				const logo = new (reg.get('coronium-logo')!)();
+				logo.attrs.set('app', 'imperium');
+				if (attr) logo.attrs.set(attr, '');
+				logo.connectedCallback();
+				expect(logo.innerHTML).toContain(`data-variant="${variant}"`);
+				expect(logo.innerHTML).toContain(variant === 'con-contenedor' ? logo_glyphs.con_contenedor.imperium.slice(9, 60) : logo_glyphs.sin_contenedor.imperium.slice(9, 60));
+			}
+			const v = new (reg.get('coronium-logo')!)();
+			v.attrs.set('app', 'subject:imperium');
+			v.attrs.set('variant', 'sin-contenedor');
+			v.connectedCallback();
+			expect(v.innerHTML).toContain('data-app="imperium"');
+		} finally {
+			delete g.customElements;
+			delete g.HTMLElement;
+		}
 	});
 });
 

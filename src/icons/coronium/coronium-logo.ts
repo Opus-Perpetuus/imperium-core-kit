@@ -3,6 +3,7 @@
  *
  *   <coronium-logo app="almacen" contenedor size="lg" label="Almacén"></coronium-logo>
  *   <coronium-logo app="almacen" variant="sin-contenedor"></coronium-logo>
+ *   <coronium-logo app="imperium" contenedor></coronium-logo>   (corona de Imperium)
  *
  * Contrato: `app` es el slug de la app (o `subject:<slug>`); variante
  * `con-contenedor` (atributo `contenedor` o `variant="con-contenedor"`, área viva
@@ -20,6 +21,14 @@ export type CoroniumLogoVariant = 'con-contenedor' | 'sin-contenedor';
 const GLYPHS = glyphs_json as { con_contenedor: Record<string, string>; sin_contenedor: Record<string, string> };
 
 export const CORONIUM_LOGO_APPS = SUBJECT_SLUGS;
+
+/**
+ * Marcas que no son apps del catálogo pero usan el mismo componente:
+ * `imperium` es la corona azul oficial (la de instaladores y apps), ajustada a la
+ * retícula sin cambiar su silueta. También existe como `<coronium-icon name="imperium">`.
+ * La genera scripts/icons/coronium-build.ts desde frontend/src/assets/images/IMPERIUMsic_crown_logo.svg.
+ */
+export const CORONIUM_LOGO_MARCAS = ['imperium'] as const;
 
 export function coronium_logo_slug(ref: string): string | null {
 	const slug = ref.startsWith('subject:') ? ref.slice('subject:'.length) : ref;

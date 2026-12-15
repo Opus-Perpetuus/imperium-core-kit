@@ -35,6 +35,30 @@ await load_coronium_sprite('/assets/coronium/coronium-sprite-core.svg'); // o mo
 - Sin DOM: `coronium_icon_svg(name, { size, label })` da el `<svg>`.
 - Angular: `CUSTOM_ELEMENTS_SCHEMA` en el componente que use la etiqueta.
 
+## Corona de Imperium (`imperium`)
+
+La corona azul oficial (la de instaladores y apps,
+`frontend/src/assets/images/IMPERIUMsic_crown_logo.svg`) existe en los dos
+componentes:
+
+```html
+<coronium-logo app="imperium" contenedor></coronium-logo>                 <!-- con contenedor -->
+<coronium-logo app="imperium" variant="sin-contenedor"></coronium-logo>   <!-- sin contenedor (por omisión) -->
+<coronium-icon name="imperium" label="Imperium"></coronium-icon>          <!-- sprite, currentColor -->
+```
+
+- Misma silueta que el SVG oficial: solo escala uniforme y traslación a la
+  retícula (alto 52 u en 6–58 para el ícono y sin contenedor; 44 u en 10–54 con
+  contenedor), centrada en x = 32; contraformas con `fill-rule="evenodd"`.
+- La genera `coronium-build.ts` con `scripts/icons/coronium/imperium-crown.ts`
+  (no la normalización del set): `ci-imperium` en `coronium-sprite.svg` y en el
+  núcleo, `imperium` en `../coronium-logo-glyphs.json` y la lámina
+  `docs/subject-logos/diagramas/imperium-corona-reticula.svg`. `--check` falla si
+  la corona oficial cambió y no se regeneró (también sin fuentes libres).
+- `CORONIUM_LOGO_MARCAS = ['imperium']`: no es app del catálogo (`SUBJECT_SLUGS`).
+- Pruebas: «corona de Imperium (#501)» en `coronium.spec.ts` y en
+  `scripts/tests/coronium-icons.test.mjs` (silueta = oficial con una sola escala).
+
 ## Generado (no editar a mano)
 
 `generated/` sale de `node scripts/icons/coronium-build.ts` (fuentes libres
