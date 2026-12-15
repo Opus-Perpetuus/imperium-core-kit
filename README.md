@@ -51,6 +51,62 @@ serve_subject(SUBJECT);
 
 Angular importa `@opus-perpetuus/imperium-core-kit/browser` (sin `node:crypto`).
 
+## Tokens cifrados (`secret_field`) y webhooks (`webhook_inbox`)
+
+Los tokens de cuenta de un canal van cifrados en la base
+(AES-256-GCM con `key_id`); la llave vive solo en el entorno de la app
+como `CANAL_<SLUG>_TOKEN_KEY` (nunca en la base). Con el descriptor de
+campo, `define_crud` cifra al escribir y enmascara («configurado») en
+toda respuesta —lista, detalle, escrituras e historia—, así el token
+nunca sale por la API:
+
+```ts
+import { secret_field } from "@opus-perpetuus/imperium-core-kit";
+
+define_crud({
+  resource: "credenciales",
+  fields: {
+    alias: { type: "string", required: true },
+    // Lee CANAL_MERCADOLIBRE_TOKEN_KEY al cifrar; reenviar la máscara
+    // «configurado» en un PATCH conserva el token guardado.
+    access_token_enc: secret_field({ slug: "mercadolibre" }).spec,
+  },
+});
+```
+
+Para rotar la llave: se publica la nueva como actual
+(`CANAL_<SLUG>_TOKEN_KEY` + `…_TOKEN_KEY_ID`) y la anterior en
+`CANAL_<SLUG>_TOKEN_KEYS` (`{"v1":"…"}`), se corre
+`rotate_stored_tokens(data, { table, fields, keyring })` desde un job y
+se retira la vieja del entorno. Descifrar con un `key_id` que no está
+en el anillo falla con `TokenCipherError` claro. Fuera de `define_crud`,
+`mask_secret_row(row, ["access_token_enc"])` hace la misma máscara.
+
+Un webhook público guarda el evento crudo (con deduplicación) y
+responde 200 sin procesarlo; el procesamiento va en un job:
+
+```ts
+import {
+  define_routes,
+  webhook_inbox_route,
+  webhook_inbox_table,
+} from "@opus-perpetuus/imperium-core-kit";
+
+routes: define_routes({
+  "POST /canal-webhooks/mercadolibre": webhook_inbox_route({
+    conector: "mercadolibre",
+    verify: (e) => /* firma del proveedor sobre e.body_text */,
+    topic: (e) => e.body_json?.topic ?? null,
+    resource: (e) => e.body_json?.resource ?? null,
+  }),
+}),
+tables: [webhook_inbox_table()], // evento_entrante, único en dedupe_key
+```
+
+`verify` devuelve `false` o lanza → 401 y no se guarda nada. El job lee
+`pending_webhook_events(data)` (estado `nuevo`, del más viejo al más
+nuevo) y marca el resultado en la misma tabla.
+
 ## Datos de prueba (`feature_map_test`)
 
 Toda tabla de una app hereda el marcado de las corridas de feature map sin

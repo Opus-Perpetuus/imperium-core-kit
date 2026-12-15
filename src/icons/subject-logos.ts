@@ -36,6 +36,9 @@ export const SUBJECT_SLUGS = [
 	'restaurante',
 	'ingresos',
 	'tramites',
+	'canales',
+	'canal-amazon',
+	'canal-tienda-propia',
 ] as const;
 
 export type SubjectSlug = (typeof SUBJECT_SLUGS)[number];
