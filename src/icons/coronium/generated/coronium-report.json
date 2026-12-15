@@ -1,7 +1,7 @@
 {
 	"resumen": {
-		"iconos": 1471,
-		"nucleo": 338,
+		"iconos": 1472,
+		"nucleo": 339,
 		"con_avisos": 248,
 		"por_fuente": {
 			"bootstrap": 662,
@@ -442,6 +442,7 @@
 		"code-slash": {"keyline":"circulo","escala":0.87,"caja":[6.5,8,57.5,56.5],"grosor_p05":3,"hueco_p05":null,"radios_normalizados":2,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":0,"bordes_en_2u":0,"bordes_rectos":0},
 		"code-square": {"keyline":"cuadrado","escala":0.75,"caja":[8,8,56,56],"grosor_p05":3,"hueco_p05":6.5,"radios_normalizados":6,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":0,"bordes_en_2u":4,"bordes_rectos":8},
 		"codepen": {"keyline":"circulo","escala":0.97,"caja":[6,6,58,58],"grosor_p05":5.5,"hueco_p05":1,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":6,"bordes_ajustados":7,"bordes_en_2u":2,"bordes_rectos":8,"avisos":["hueco 1 u < 2 u"]},
+		"codice-progressio": {"keyline":"cuadrado","escala":0.06541,"caja":[7.7,6,56.3,58],"silueta_oficial":true,"subtrazos":6},
 		"coffee": {"keyline":"cuadrado","escala":0.86,"caja":[8.75,8.75,57,53],"grosor_p05":3,"hueco_p05":1.25,"radios_normalizados":2,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":11,"bordes_en_2u":6,"bordes_rectos":14,"avisos":["hueco 1.25 u < 2 u"]},
 		"coffee-bean": {"keyline":"cuadrado","escala":0.92,"caja":[8,8,56,56],"grosor_p05":6.75,"hueco_p05":null,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":0,"bordes_ajustados":0,"bordes_en_2u":0,"bordes_rectos":0},
 		"coin": {"keyline":"circulo","escala":0.81,"caja":[6,6,58,58],"grosor_p05":1.5,"hueco_p05":3.25,"radios_normalizados":0,"esquinas_curvas_sin_normalizar":4,"bordes_ajustados":10,"bordes_en_2u":0,"bordes_rectos":12,"avisos":["grosor 1.5 u < 3 u"]},

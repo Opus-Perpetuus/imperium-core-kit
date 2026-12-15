@@ -59,6 +59,30 @@ componentes:
 - Pruebas: «corona de Imperium (#501)» en `coronium.spec.ts` y en
   `scripts/tests/coronium-icons.test.mjs` (silueta = oficial con una sola escala).
 
+## Logo de Codice Progressio (`codice-progressio`)
+
+Igual que la corona: el logo oficial de Codice Progressio (el ICON_PATH 743 × 795
+del componente `frontend/src/app/components/ux/codice-progressio-logo/`) existe en
+los dos componentes:
+
+```html
+<coronium-logo app="codice-progressio" contenedor></coronium-logo>                 <!-- con contenedor -->
+<coronium-logo app="codice-progressio" variant="sin-contenedor"></coronium-logo>   <!-- sin contenedor (por omisión) -->
+<coronium-icon name="codice-progressio" label="Codice Progressio"></coronium-icon> <!-- sprite, currentColor -->
+```
+
+- Se toma el contorno exacto de la unión de rectángulos del ICON_PATH (misma
+  área, mismos vértices, 6 subtrazos) y solo se escala y traslada a la retícula:
+  alto 52 u en 6–58 (ícono y sin contenedor), 44 u en 10–54 (con contenedor),
+  centrado en x = 32; contraformas con `fill-rule="evenodd"`.
+- Lo genera `coronium-build.ts` con `scripts/icons/coronium/codice-progressio-mark.ts`:
+  `ci-codice-progressio` en el sprite y en el núcleo, `codice-progressio` en
+  `../coronium-logo-glyphs.json` y la lámina
+  `docs/subject-logos/diagramas/codice-progressio-reticula.svg`. `--check` falla si
+  el logo oficial cambió y no se regeneró.
+- En `CORONIUM_LOGO_MARCAS` (no es app del catálogo). Pruebas: «logo de Codice
+  Progressio (#501)» en `coronium.spec.ts` y en `scripts/tests/coronium-icons.test.mjs`.
+
 ## Generado (no editar a mano)
 
 `generated/` sale de `node scripts/icons/coronium-build.ts` (fuentes libres

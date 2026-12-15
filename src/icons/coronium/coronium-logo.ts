@@ -4,6 +4,7 @@
  *   <coronium-logo app="almacen" contenedor size="lg" label="Almacén"></coronium-logo>
  *   <coronium-logo app="almacen" variant="sin-contenedor"></coronium-logo>
  *   <coronium-logo app="imperium" contenedor></coronium-logo>   (corona de Imperium)
+ *   <coronium-logo app="codice-progressio" contenedor></coronium-logo>   (logo de Codice Progressio)
  *
  * Contrato: `app` es el slug de la app (o `subject:<slug>`); variante
  * `con-contenedor` (atributo `contenedor` o `variant="con-contenedor"`, área viva
@@ -27,8 +28,11 @@ export const CORONIUM_LOGO_APPS = SUBJECT_SLUGS;
  * `imperium` es la corona azul oficial (la de instaladores y apps), ajustada a la
  * retícula sin cambiar su silueta. También existe como `<coronium-icon name="imperium">`.
  * La genera scripts/icons/coronium-build.ts desde frontend/src/assets/images/IMPERIUMsic_crown_logo.svg.
+ * `codice-progressio` es el logo oficial de Codice Progressio (ICON_PATH del
+ * componente codice-progressio-logo), igual: misma silueta, solo escala y encuadre;
+ * también `<coronium-icon name="codice-progressio">`.
  */
-export const CORONIUM_LOGO_MARCAS = ['imperium'] as const;
+export const CORONIUM_LOGO_MARCAS = ['imperium', 'codice-progressio'] as const;
 
 export function coronium_logo_slug(ref: string): string | null {
 	const slug = ref.startsWith('subject:') ? ref.slice('subject:'.length) : ref;

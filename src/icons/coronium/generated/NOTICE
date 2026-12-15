@@ -397,3 +397,7 @@ SOFTWARE.
 
 ──── Imperium — marca propia
 Íconos (1): imperium ← frontend/src/assets/images/IMPERIUMsic_crown_logo.svg (corona oficial de instaladores y apps; solo escala uniforme y traslación a la retícula, sin cambiar la silueta)
+
+
+──── Codice Progressio — marca propia
+Íconos (1): codice-progressio ← frontend/src/app/components/ux/codice-progressio-logo/codice-progressio-logo.component.ts (logo oficial, contorno exacto de su ICON_PATH; solo escala uniforme y traslación a la retícula, sin cambiar la silueta)

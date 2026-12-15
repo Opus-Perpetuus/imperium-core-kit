@@ -305,6 +305,133 @@ describe('corona de Imperium (#501): coronium-logo y coronium-icon', () => {
 	});
 });
 
+describe('logo de Codice Progressio (#501): coronium-logo y coronium-icon', () => {
+	const comp = readFileSync(
+		join(import.meta.dir, '../../../../../frontend/src/app/components/ux/codice-progressio-logo/codice-progressio-logo.component.ts'),
+		'utf8',
+	);
+	const rects = [...comp.matchAll(/'M(\d+) (\d+)H(\d+)V(\d+)H\d+Z'/g)].map((m) => m.slice(1, 5).map(Number) as [number, number, number, number]);
+	const xs = new Set(rects.flatMap((r) => [r[0], r[2]]));
+	const ys = new Set(rects.flatMap((r) => [r[1], r[3]]));
+	const rect_area = rects.reduce((a, [x0, y0, x1, y1]) => a + (x1 - x0) * (y1 - y0), 0);
+	const [W, H] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+	const rings = (d: string) =>
+		d
+			.split('Z')
+			.filter(Boolean)
+			.map((r) => [...r.matchAll(/(-?\d*\.?\d+)[ ,](-?\d*\.?\d+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const));
+	const glyph_d = (inner: string) => /d="([^"]+)"/.exec(inner)![1]!;
+	const sprite = read('coronium-sprite.svg');
+	const symbol = /<symbol id="ci-codice-progressio" viewBox="0 0 64 64">(.*?)<\/symbol>/.exec(sprite)?.[1] ?? '';
+
+	/** Misma silueta: una sola escala uniforme + traslación lleva cada vértice a la retícula del ICON_PATH oficial, con la misma área. */
+	const same_silhouette = (d: string, lo: number, hi: number) => {
+		const rs = rings(d);
+		expect(rs.length).toBe(6);
+		const s = (hi - lo) / Math.max(W, H);
+		const cx = Math.min(...xs) + W / 2;
+		const cy = Math.min(...ys) + H / 2;
+		let area = 0;
+		for (const r of rs) {
+			const src = r.map(([x, y]) => [(x - 32) / s + cx, (y - 32) / s + cy] as const);
+			for (const [x, y] of src) {
+				const ix = Math.round(x), iy = Math.round(y);
+				expect(Math.abs(x - ix)).toBeLessThanOrEqual(0.006 / s);
+				expect(Math.abs(y - iy)).toBeLessThanOrEqual(0.006 / s);
+				expect(xs.has(ix)).toBe(true);
+				expect(ys.has(iy)).toBe(true);
+			}
+			const q = src.map(([x, y]) => [Math.round(x), Math.round(y)] as const);
+			for (let i = 0; i < q.length; i++) area += (q[i]![0] * q[(i + 1) % q.length]![1] - q[(i + 1) % q.length]![0] * q[i]![1]) / 2;
+		}
+		expect(area).toBe(rect_area);
+		const all = rs.flat();
+		const [a, b, c, e] = [Math.min(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[0])), Math.max(...all.map((p) => p[1]))];
+		expect([b, e]).toEqual([lo, hi]);
+		expect(Math.abs((a + c) / 2 - 32)).toBeLessThanOrEqual(0.01);
+		expect(a).toBeGreaterThanOrEqual(lo);
+		expect(c).toBeLessThanOrEqual(hi);
+	};
+
+	test('coronium-logo app="codice-progressio": las dos variantes, con la silueta oficial', () => {
+		expect(rects.length).toBeGreaterThan(50);
+		expect(CORONIUM_LOGO_MARCAS).toContain('codice-progressio');
+		expect((CORONIUM_LOGO_APPS as readonly string[]).includes('codice-progressio')).toBe(false);
+		expect(has_coronium_logo('codice-progressio', 'con-contenedor')).toBe(true);
+		expect(has_coronium_logo('codice-progressio', 'sin-contenedor')).toBe(true);
+		const G = logo_glyphs as { con_contenedor: Record<string, string>; sin_contenedor: Record<string, string> };
+		same_silhouette(glyph_d(G.sin_contenedor['codice-progressio']!), 6, 58);
+		same_silhouette(glyph_d(G.con_contenedor['codice-progressio']!), 10, 54);
+		const con = coronium_logo_svg('codice-progressio', { variant: 'con-contenedor', label: 'Codice Progressio' });
+		const sin = coronium_logo_svg('codice-progressio');
+		expect(con).toContain('data-app="codice-progressio"');
+		expect(con).toContain('data-variant="con-contenedor"');
+		expect(con).toContain('<title>Codice Progressio</title>');
+		expect(sin).toContain('data-variant="sin-contenedor"');
+		expect(sin).toContain('fill-rule="evenodd"');
+		expect(sin).not.toContain('data-coronium-missing');
+	});
+
+	test('coronium-icon name="codice-progressio": en el sprite (y en el núcleo), color del texto', () => {
+		expect(is_coronium_icon_name('codice-progressio')).toBe(true);
+		expect(resolve_coronium_icon('codice-progressio')).toBe('codice-progressio');
+		expect(resolve_coronium_icon('ci-codice-progressio')).toBe('codice-progressio');
+		expect(CORONIUM_CORE_ICON_NAMES).toContain('codice-progressio');
+		expect(read('coronium-sprite-core.svg')).toContain('<symbol id="ci-codice-progressio"');
+		expect(symbol).toContain('fill-rule="evenodd"');
+		expect(symbol).not.toMatch(/fill="|stroke|transform=|#[0-9a-fA-F]{3,6}\b/);
+		same_silhouette(glyph_d(symbol), 6, 58);
+		const svg = coronium_icon_svg('codice-progressio', { size: 'lg', label: 'Codice Progressio' });
+		expect(svg).toContain('fill="currentColor"');
+		expect(svg).toContain('<use href="#ci-codice-progressio"/>');
+		expect(svg).not.toContain('data-coronium-missing');
+		const meta = JSON.parse(read('coronium-icons.json')).iconos['codice-progressio'];
+		expect(meta.fuente).toBe('codice-progressio:frontend/src/app/components/ux/codice-progressio-logo/codice-progressio-logo.component.ts');
+		expect(read('NOTICE')).toContain('codice-progressio ← frontend/src/app/components/ux/codice-progressio-logo/codice-progressio-logo.component.ts');
+	});
+
+	test('custom elements: <coronium-logo app="codice-progressio"> (con y sin contenedor) y <coronium-icon name="codice-progressio">', () => {
+		const reg = new Map<string, new () => any>();
+		const g = globalThis as any;
+		g.customElements = { get: (n: string) => reg.get(n), define: (n: string, c: any) => reg.set(n, c) };
+		g.HTMLElement = class {
+			attrs = new Map<string, string>();
+			innerHTML = '';
+			isConnected = true;
+			getAttribute(n: string) {
+				return this.attrs.get(n) ?? null;
+			}
+			hasAttribute(n: string) {
+				return this.attrs.has(n);
+			}
+			removeAttribute(n: string) {
+				this.attrs.delete(n);
+			}
+		};
+		try {
+			define_coronium_icon_element();
+			define_coronium_logo_element();
+			const icon = new (reg.get('coronium-icon')!)();
+			icon.attrs.set('name', 'codice-progressio');
+			icon.connectedCallback();
+			expect(icon.innerHTML).toContain('#ci-codice-progressio');
+			const G = logo_glyphs as { con_contenedor: Record<string, string>; sin_contenedor: Record<string, string> };
+			for (const [attr, variant] of [['contenedor', 'con-contenedor'], ['', 'sin-contenedor']] as const) {
+				const logo = new (reg.get('coronium-logo')!)();
+				logo.attrs.set('app', 'codice-progressio');
+				if (attr) logo.attrs.set(attr, '');
+				logo.connectedCallback();
+				expect(logo.innerHTML).toContain(`data-variant="${variant}"`);
+				const glyph = (variant === 'con-contenedor' ? G.con_contenedor : G.sin_contenedor)['codice-progressio']!;
+				expect(logo.innerHTML).toContain(glyph.slice(9, 60));
+			}
+		} finally {
+			delete g.customElements;
+			delete g.HTMLElement;
+		}
+	});
+});
+
 describe('generado: retícula y licencias', () => {
 	const sprite = read('coronium-sprite.svg');
 	const core = read('coronium-sprite-core.svg');
