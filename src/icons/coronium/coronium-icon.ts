@@ -45,6 +45,16 @@ export const NOX_TO_CORONIUM = (icons_json as { nox: Record<string, string> }).n
 	Record<Exclude<NoxIconName, `brand:${string}`>, CoroniumIconName>
 >;
 
+/** Términos de búsqueda (EN/ES) por ícono Coronium, para catálogos y selectores. */
+export const CORONIUM_ICON_INFO = (icons_json as { iconos: Record<string, { en: string[]; es: string[] }> }).iconos;
+
+/** Nombre Coronium → nombres Font Awesome canónicos que resuelven a él (para sumar sus términos de búsqueda). */
+export function coronium_fa_names(): Readonly<Record<string, readonly string[]>> {
+	const out: Record<string, string[]> = {};
+	for (const [fa, target] of Object.entries(FA.e)) (out[target] ??= []).push(fa);
+	return out;
+}
+
 export const CORONIUM_SIZES = { xs: 12, sm: 16, md: 20, lg: 24, xl: 32 } as const;
 export type CoroniumIconSize = keyof typeof CORONIUM_SIZES | number | string;
 
