@@ -133,7 +133,7 @@ describe("esquema subject_canales", () => {
     const inbox = tabla_evento_entrante();
     insertar_unico(inbox, eventos, {
       id: "e1",
-      conector: "mercadolibre",
+      conector: "canal-x",
       dedupe_key: "abc",
       recibido_en: "2026-12-15T00:00:00.000Z",
       estado: "nuevo",
@@ -143,7 +143,7 @@ describe("esquema subject_canales", () => {
     expect(() =>
       insertar_unico(inbox, eventos, {
         id: "e2",
-        conector: "mercadolibre",
+        conector: "canal-x",
         dedupe_key: "abc",
         recibido_en: "2026-12-15T00:00:01.000Z",
         estado: "nuevo",

@@ -264,7 +264,7 @@ export const WIDGETS_CANALES: readonly KirletManifestWidget[] = [
   {
     id: "cuentas",
     title: "Cuentas",
-    subtitle: "Estado de cada tienda",
+    subtitle: "Estado de cada canal",
     icon: "store",
     size: "md",
     capability: "embedded",

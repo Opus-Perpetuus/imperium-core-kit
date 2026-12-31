@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { create_token_keyring, encrypt_token } from "./secret-field.js";
-import { MemoryKirletDataClient } from "./memory-data-client.js";
+import { create_token_keyring, encrypt_token } from "@opus-perpetuus/imperium-core-kit";
+import { MemoryKirletDataClient } from "@opus-perpetuus/imperium-core-kit";
 import { ConectorMercadoLibre } from "./mercadolibre-connector.js";
 import { inventarios_de_item } from "./mercadolibre-ml.js";
 import { mercadolibre_schema_bundle } from "./mercadolibre-schema.js";

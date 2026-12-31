@@ -163,7 +163,7 @@ export type KirletPageDecl = {
   public_segment?: string;
   public_label?: string;
   /**
-   * Unique page build signature (HR/tienda divergence resolved).
+   * Unique page build signature (cross-subject divergence resolved).
    * May be async: `serve_kirlet` awaits the result, so synchronous builds
    * written against the previous signature keep working unchanged.
    */

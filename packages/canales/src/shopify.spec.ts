@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { assert_connector_conformance } from "./connector-conformance.js";
+import { assert_connector_conformance } from "@opus-perpetuus/imperium-core-kit";
 import { ConectorShopify } from "./shopify-connector.js";
 import { normalizar_shop, ShopifyConfigError, ShopifyShopError, type ShopifyFetch } from "./shopify-env.js";
 import { armar_product_set, precio_a_pesos } from "./shopify-products.js";

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { SchemaDdlBuilder } from "./schema.js";
-import { MemoryKirletDataClient } from "./memory-data-client.js";
-import { create_token_keyring } from "./secret-field.js";
-import { assert_connector_conformance } from "./connector-conformance.js";
-import { RUTAS_CONECTOR } from "./connector-contract.js";
-import { pending_webhook_events } from "./webhook-inbox.js";
-import type { KirletCtx } from "./define-module.js";
+import { SchemaDdlBuilder } from "@opus-perpetuus/imperium-core-kit";
+import { MemoryKirletDataClient } from "@opus-perpetuus/imperium-core-kit";
+import { create_token_keyring } from "@opus-perpetuus/imperium-core-kit";
+import { assert_connector_conformance } from "@opus-perpetuus/imperium-core-kit";
+import { RUTAS_CONECTOR } from "@opus-perpetuus/imperium-core-kit";
+import { pending_webhook_events } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletCtx } from "@opus-perpetuus/imperium-core-kit";
 import {
   CAMPOS_SECRETOS_TIENDA_PROPIA,
   TABLA_CREDENCIAL_CUENTA,

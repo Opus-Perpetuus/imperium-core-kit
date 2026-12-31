@@ -20,8 +20,16 @@
       "types": "./src/index.browser.ts",
       "import": "./src/index.browser.ts",
       "default": "./src/index.browser.ts"
+    },
+    "./canales": {
+      "types": "./packages/canales/src/index.ts",
+      "import": "./packages/canales/src/index.ts",
+      "default": "./packages/canales/src/index.ts"
     }
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",
@@ -43,7 +51,9 @@
   },
   "files": [
     "src",
-    "dist"
+    "dist",
+    "data",
+    "packages/canales"
   ],
   "author": "Opus Perpetuus",
   "keywords": [

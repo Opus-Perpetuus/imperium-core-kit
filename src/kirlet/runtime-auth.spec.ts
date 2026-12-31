@@ -116,7 +116,7 @@ describe("runtime-auth", () => {
 
   test("una firma para otra app no cuenta (replay entre apps)", () => {
     _reset_auth_off_warned_for_tests();
-    const foreign = signed_req({ ...identity, is_admin: true, kirlet_id: "kirlet-tienda" });
+    const foreign = signed_req({ ...identity, is_admin: true, kirlet_id: "kirlet-demo" });
     const opts = { technical_id: "kirlet-hr", gateway_secret: secret };
 
     const on = resolve_identity(foreign, "/employees", { ...opts, auth_disabled: false });
@@ -145,7 +145,7 @@ describe("runtime-auth", () => {
   });
 
   test("el 401 por firma ajena lo dice", async () => {
-    const foreign = signed_req({ ...identity, kirlet_id: "kirlet-tienda" });
+    const foreign = signed_req({ ...identity, kirlet_id: "kirlet-demo" });
     const r = resolve_identity(foreign, "/employees", {
       technical_id: "kirlet-hr",
       gateway_secret: secret,
@@ -173,6 +173,6 @@ describe("runtime-auth", () => {
   test("can_read_history", () => {
     expect(can_read_history(identity, "hr")).toBe(true);
     expect(can_read_history(null, "hr")).toBe(false);
-    expect(can_read_history(identity, "tienda")).toBe(false);
+    expect(can_read_history(identity, "demo")).toBe(false);
   });
 });

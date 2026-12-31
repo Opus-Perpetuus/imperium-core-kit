@@ -1,4 +1,4 @@
-import type { PedidoNormalizado, ProductoNormalizado } from "./connector-contract.js";
+import type { PedidoNormalizado, ProductoNormalizado } from "@opus-perpetuus/imperium-core-kit";
 
 export const TOPICOS_ML = [
   "orders_v2",

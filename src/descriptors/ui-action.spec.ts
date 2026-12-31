@@ -17,16 +17,16 @@ describe("parse_ui_action", () => {
       invoke: { method: "POST", action: "api://store/cart/items" },
       body: { product_id: "p1", qty: 2 },
       confirm: "¿Quitar del carrito?",
-      then: "tienda.store.cart",
+      then: "demo.store.cart",
     });
     expect(action!.body).toEqual({ product_id: "p1", qty: 2 });
     expect(action!.confirm).toBe("¿Quitar del carrito?");
-    expect(action!.then).toBe("tienda.store.cart");
+    expect(action!.then).toBe("demo.store.cart");
   });
 
   test("a node with no invoke is not an action", () => {
     expect(parse_ui_action({})).toBeNull();
-    expect(parse_ui_action({ href: "/tienda" })).toBeNull();
+    expect(parse_ui_action({ href: "/catalogo" })).toBeNull();
     expect(parse_ui_action(null)).toBeNull();
   });
 
@@ -55,11 +55,11 @@ describe("parse_ui_action", () => {
     const action = parse_ui_action({
       invoke: { method: "POST", action: "api://store/checkout" },
     })!;
-    expect(ui_action_http_path(action, "/api/p/m/subject-tienda")).toBe(
-      "/api/p/m/subject-tienda/store/checkout",
+    expect(ui_action_http_path(action, "/api/p/m/subject-demo")).toBe(
+      "/api/p/m/subject-demo/store/checkout",
     );
-    expect(ui_action_http_path(action, "/api/m/subject-tienda/")).toBe(
-      "/api/m/subject-tienda/store/checkout",
+    expect(ui_action_http_path(action, "/api/m/subject-demo/")).toBe(
+      "/api/m/subject-demo/store/checkout",
     );
   });
 
@@ -67,8 +67,8 @@ describe("parse_ui_action", () => {
     const action = parse_ui_action({
       invoke: { method: "DELETE", action: "api://store/cart/items/abc?reason=user" },
     })!;
-    expect(ui_action_http_path(action, "/api/p/m/subject-tienda")).toBe(
-      "/api/p/m/subject-tienda/store/cart/items/abc?reason=user",
+    expect(ui_action_http_path(action, "/api/p/m/subject-demo")).toBe(
+      "/api/p/m/subject-demo/store/cart/items/abc?reason=user",
     );
   });
 });
@@ -95,6 +95,6 @@ describe("parse_ui_action (forma plana)", () => {
   });
 
   test("un nodo con solo href sigue sin ser acción", () => {
-    expect(parse_ui_action({ href: "/tienda/carrito" })).toBeNull();
+    expect(parse_ui_action({ href: "/catalogo/carrito" })).toBeNull();
   });
 });

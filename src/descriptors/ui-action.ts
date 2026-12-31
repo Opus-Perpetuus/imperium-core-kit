@@ -48,7 +48,7 @@ export function parse_ui_action(props: unknown): NoxUiAction | null {
   /**
    * Dos formas, una sola semántica: anidada bajo `invoke` —la que ya declara
    * `feature-shell`— y plana sobre las props, que es como la escriben las
-   * páginas de tienda heredadas de Kirel. Aceptar ambas evita reescribir
+   * páginas de un subject heredadas de Kirel. Aceptar ambas evita reescribir
    * descriptores que ya funcionan solo por gusto.
    */
   const invoke = is_plain_object(props["invoke"]) ? props["invoke"] : props;

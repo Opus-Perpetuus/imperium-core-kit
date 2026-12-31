@@ -9,15 +9,15 @@ import {
   type PedidoNormalizado,
   type ProductoNormalizado,
   RUTAS_CONECTOR,
-} from "./connector-contract.js";
-import { call_subject, type CallSubjectOptions } from "./subject-client.js";
+} from "@opus-perpetuus/imperium-core-kit";
+import { call_subject, type CallSubjectOptions } from "@opus-perpetuus/imperium-core-kit";
 import {
   decrypt_token,
   encrypt_token,
   mask_secret_value,
   type TokenKeyring,
-} from "./secret-field.js";
-import { webhook_inbox_handler } from "./webhook-inbox.js";
+} from "@opus-perpetuus/imperium-core-kit";
+import { webhook_inbox_handler } from "@opus-perpetuus/imperium-core-kit";
 
 export const SUJETO_TIENDA = "subject-tienda";
 export const BROKER_HOST = "canales.codice-progressio.online";

@@ -11,8 +11,8 @@
  *
  * ```ts
  * routes: define_routes({
- *   "POST /canal-webhooks/mercadolibre": webhook_inbox_route({
- *     conector: "mercadolibre",
+ *   "POST /canal-webhooks/canal-x": webhook_inbox_route({
+ *     conector: "canal-x",
  *     topic: (e) => e.body_json?.topic ?? null,
  *     resource: (e) => e.body_json?.resource ?? null,
  *   }),
@@ -44,7 +44,7 @@ export type WebhookEventInput = {
 };
 
 export type WebhookInboxOptions = {
-  /** Nombre del canal/conector que manda el evento («mercadolibre», «shopify»…). */
+  /** Nombre del canal/conector que manda el evento («canal-x», «canal-y»…). */
   conector: string;
   /** Tabla del inbox (default `evento_entrante`). */
   table?: string;

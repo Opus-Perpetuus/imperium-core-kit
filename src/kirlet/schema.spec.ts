@@ -35,7 +35,7 @@ const sample: KirletSchemaBundle = {
 describe("pg_schema_name", () => {
   test("maps technical id to postgres schema", () => {
     expect(pg_schema_name("kirlet-hr")).toBe("kirlet_hr");
-    expect(pg_schema_name("kirlet-tienda")).toBe("kirlet_tienda");
+    expect(pg_schema_name("kirlet-demo")).toBe("kirlet_demo");
     expect(pg_schema_name("subject-products")).toBe("subject_products");
     expect(pg_schema_name("subject-access-rights")).toBe(
       "subject_access_rights",
@@ -57,7 +57,7 @@ describe("SchemaDdlBuilder", () => {
 
   test("CREATE TABLE has no inline REFERENCES (two-phase FK)", () => {
     const reversed: KirletSchemaBundle = {
-      technicalId: "kirlet-tienda",
+      technicalId: "kirlet-demo",
       version: 1,
       tables: [
         {
@@ -86,10 +86,10 @@ describe("SchemaDdlBuilder", () => {
       expect(c.includes("REFERENCES")).toBe(false);
     }
     const products_i = stmts.findIndex((s) =>
-      s.includes('CREATE TABLE IF NOT EXISTS "kirlet_tienda"."products"'),
+      s.includes('CREATE TABLE IF NOT EXISTS "kirlet_demo"."products"'),
     );
     const cart_items_i = stmts.findIndex((s) =>
-      s.includes('CREATE TABLE IF NOT EXISTS "kirlet_tienda"."cart_items"'),
+      s.includes('CREATE TABLE IF NOT EXISTS "kirlet_demo"."cart_items"'),
     );
     expect(products_i).toBeGreaterThan(0);
     expect(cart_items_i).toBeGreaterThan(0);
@@ -143,7 +143,7 @@ describe("SchemaDdlBuilder — ADD COLUMN (in-place upgrades)", () => {
 
   test("drops NOT NULL when there is no default, and warns", () => {
     const bundle: KirletSchemaBundle = {
-      technicalId: "kirlet-tienda",
+      technicalId: "kirlet-demo",
       version: 2,
       tables: [
         {
@@ -171,7 +171,7 @@ describe("SchemaDdlBuilder — ADD COLUMN (in-place upgrades)", () => {
 
   test("no warnings when every NOT NULL column carries a default", () => {
     const bundle: KirletSchemaBundle = {
-      technicalId: "kirlet-tienda",
+      technicalId: "kirlet-demo",
       version: 1,
       tables: [
         {

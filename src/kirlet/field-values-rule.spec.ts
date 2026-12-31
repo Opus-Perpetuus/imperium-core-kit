@@ -136,7 +136,7 @@ describe("field_name_access: fase 5 y clases (denied / session / open)", () => {
     expect(field_name_access("nombre")).toBe("open");
   });
   test("fase 5b: catálogos municipales con nombre y city_zone_id abiertos", () => {
-    for (const r of ["citizen-report-reporting-medium", "citizen-report-problem", "violation-user-id-type", "user-group"]) {
+    for (const r of ["catalog-reporting-medium", "catalog-problem", "violation-user-id-type", "user-group"]) {
       expect([r, field_name_access("name", { resource: r })]).toEqual([r, "open"]);
     }
     expect(field_name_access("city_zone_id")).toBe("open");

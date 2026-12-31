@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { MemoryKirletDataClient } from "./memory-data-client.js";
-import type { KirletCtx } from "./define-module.js";
-import type { LogRecord } from "./nox-services.js";
+import { MemoryKirletDataClient } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletCtx } from "@opus-perpetuus/imperium-core-kit";
+import type { LogRecord } from "@opus-perpetuus/imperium-core-kit";
 import { modo_facturacion_shopify } from "./shopify-orders.js";
 import {
   clasificar_topic,

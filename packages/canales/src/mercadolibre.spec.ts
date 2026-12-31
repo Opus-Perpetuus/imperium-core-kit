@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { create_token_keyring, decrypt_token } from "./secret-field.js";
-import { assert_connector_conformance } from "./connector-conformance.js";
+import { create_token_keyring, decrypt_token } from "@opus-perpetuus/imperium-core-kit";
+import { assert_connector_conformance } from "@opus-perpetuus/imperium-core-kit";
 import { ConectorMercadoLibre } from "./mercadolibre-connector.js";
 import {
   ENV_ML,

@@ -1,6 +1,6 @@
 import { crc32 } from "node:zlib";
-import type { DomainRow, KirletDataClient } from "./data-client.js";
-import { new_id } from "./http.js";
+import type { DomainRow, KirletDataClient } from "@opus-perpetuus/imperium-core-kit";
+import { new_id } from "@opus-perpetuus/imperium-core-kit";
 
 export const BARRIDO_FULL_MS = 15 * 60 * 1000;
 export const VENTANA_OPERACIONES_DIAS = 15;

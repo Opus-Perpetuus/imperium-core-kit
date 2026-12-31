@@ -42,7 +42,6 @@ export const KIRLET_MANIFEST_VERSION = 1;
 export const RESERVED_LEAF_SEGMENTS = [
   "login",
   "admin",
-  "tienda",
   "m",
   "api",
   "assets",
@@ -111,7 +110,7 @@ export type KirletPublicAccess = "anonymous" | "external";
  * A storefront has to serve product photos to anonymous visitors, but
  * `/api/attachments/:id/content` is staff-only. Rather than opening every
  * attachment, a kirlet names the resource prefixes it wants readable — e.g.
- * `kirlet.tienda.product` — and only those are served by `GET /api/p/files/:id`.
+ * `kirlet.demo.product` — and only those are served by `GET /api/p/files/:id`.
  * Deny-by-default: an undeclared prefix 404s.
  */
 export interface KirletManifestPublicFiles {

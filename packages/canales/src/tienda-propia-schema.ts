@@ -2,10 +2,10 @@
  * Esquema del conector `subject-canal-tienda-propia`.
  * El token vive en `credencial_cuenta` y no sale en el catálogo CRUD.
  */
-import type { KirletManifestWidget } from "./widgets.js";
-import { webhook_inbox_table } from "./webhook-inbox.js";
-import { secret_field } from "./secret-field.js";
-import type { KirletSchemaBundle, KirletTableDecl } from "./schema.js";
+import type { KirletManifestWidget } from "@opus-perpetuus/imperium-core-kit";
+import { webhook_inbox_table } from "@opus-perpetuus/imperium-core-kit";
+import { secret_field } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletSchemaBundle, KirletTableDecl } from "@opus-perpetuus/imperium-core-kit";
 
 export const TIENDA_PROPIA_TECHNICAL_ID = "subject-canal-tienda-propia";
 export const TIENDA_PROPIA_SCHEMA_VERSION = 1;

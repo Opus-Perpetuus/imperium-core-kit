@@ -2,10 +2,10 @@
  * Esquema `subject_canal_shopify`. Los tokens viven aquí, cifrados, y no en el hub.
  * El client id y el client secret de la app no son columnas.
  */
-import type { KirletManifestWidget } from "./widgets.js";
-import { webhook_inbox_table } from "./webhook-inbox.js";
-import { secret_field } from "./secret-field.js";
-import type { KirletSchemaBundle, KirletTableDecl } from "./schema.js";
+import type { KirletManifestWidget } from "@opus-perpetuus/imperium-core-kit";
+import { webhook_inbox_table } from "@opus-perpetuus/imperium-core-kit";
+import { secret_field } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletSchemaBundle, KirletTableDecl } from "@opus-perpetuus/imperium-core-kit";
 
 export const SHOPIFY_TECHNICAL_ID = "subject-canal-shopify";
 export const SHOPIFY_SCHEMA_VERSION = 1;

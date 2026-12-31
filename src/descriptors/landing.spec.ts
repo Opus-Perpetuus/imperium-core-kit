@@ -226,7 +226,7 @@ describe("cartel de obra de fabrica", () => {
     const editada = legacy_placeholder_home_document("/cuenta/entrar") as {
       page: { children: Array<{ props: { content: string } }> };
     };
-    editada.page.children[0]!.props.content = "# Bienvenido\n\nNuestra tienda.";
+    editada.page.children[0]!.props.content = "# Bienvenido\n\nNuestro catalogo.";
     expect(is_legacy_placeholder_home(editada)).toBe(false);
     expect(is_untouched_default_home(editada)).toBe(false);
     expect(
