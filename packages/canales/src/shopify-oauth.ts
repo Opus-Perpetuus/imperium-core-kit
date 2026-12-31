@@ -3,7 +3,7 @@
  * candado por cuenta al renovar. El verifier y los tokens no viajan en un GET.
  */
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { secret_field, type SecretField } from "./secret-field.js";
+import { secret_field, type SecretField } from "@opus-perpetuus/imperium-core-kit";
 import { SHOPIFY_SLUG } from "./shopify-schema.js";
 import { normalizar_shop, type ShopifyAppEnv, type ShopifyFetch } from "./shopify-env.js";
 

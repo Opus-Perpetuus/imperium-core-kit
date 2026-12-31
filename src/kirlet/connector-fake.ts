@@ -1,5 +1,5 @@
 /**
- * Conector en memoria para la conformance. No habla con ninguna tienda.
+ * Conector en memoria para la conformance. No habla con ningún canal.
  */
 import type {
   CapacidadesConector,
@@ -35,7 +35,7 @@ export class ConectorFalso implements ConectorCanal {
   private jobs = 0;
 
   constructor(opts: OpcionesConectorFalso = {}) {
-    this.canal = opts.canal ?? "mercadolibre";
+    this.canal = opts.canal ?? "canal-x";
     this.client_id = opts.client_id ?? "app-cliente-prueba";
     this.redirect_uri = opts.redirect_uri ?? "https://tenant.example/canales/oauth/callback";
     this.broker_prohibido = opts.broker_prohibido ?? "canales.codice-progressio.online";
@@ -54,7 +54,7 @@ export class ConectorFalso implements ConectorCanal {
   }
 
   async start_oauth(cuenta_id: string): Promise<{ authorize_url: string }> {
-    const url = new URL("https://auth.mercadolibre.com.mx/authorization");
+    const url = new URL("https://auth.canal.example/authorization");
     url.searchParams.set("response_type", "code");
     url.searchParams.set("client_id", this.client_id);
     url.searchParams.set("redirect_uri", this.redirect_uri);

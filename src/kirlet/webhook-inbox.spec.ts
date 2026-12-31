@@ -19,7 +19,7 @@ const BODY = JSON.stringify({ topic: "orders_v2", resource: "/orders/123", user_
 function input_for(body_text: string, over: Partial<WebhookEventInput> = {}): WebhookEventInput {
   return {
     method: "POST",
-    path: "/canal-webhooks/mercadolibre",
+    path: "/canal-webhooks/canal-x",
     params: {},
     query: new URLSearchParams(),
     headers: new Headers(),
@@ -35,7 +35,7 @@ function ctx_for(
   body: string,
   opts?: { headers?: Record<string, string>; logs?: LogRecord[] },
 ): KirletCtx {
-  const req = new Request("http://t/canal-webhooks/mercadolibre", {
+  const req = new Request("http://t/canal-webhooks/canal-x", {
     method: "POST",
     headers: { "content-type": "application/json", ...(opts?.headers ?? {}) },
     body,
@@ -44,7 +44,7 @@ function ctx_for(
   return {
     req,
     url: new URL(req.url),
-    path: "/canal-webhooks/mercadolibre",
+    path: "/canal-webhooks/canal-x",
     method: "POST",
     params: {},
     query: new URL(req.url).searchParams,
@@ -62,10 +62,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 describe("webhook inbox: ruta pública y tabla", () => {
   test("la entrada de define_routes sale pública (anonymous por defecto)", () => {
-    const route = webhook_inbox_route({ conector: "mercadolibre" });
+    const route = webhook_inbox_route({ conector: "canal-x" });
     expect(route.public_access).toBe("anonymous");
     expect(
-      webhook_inbox_route({ conector: "mercadolibre", public_access: "external" }).public_access,
+      webhook_inbox_route({ conector: "canal-x", public_access: "external" }).public_access,
     ).toBe("external");
     const table = webhook_inbox_table();
     expect(table.name).toBe("evento_entrante");
@@ -77,10 +77,10 @@ describe("webhook inbox: ruta pública y tabla", () => {
   });
 
   test("la llave por defecto deduplica por conector+tópico+recurso+cuerpo", () => {
-    const a = webhook_dedupe_key({ conector: "mercadolibre", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
-    const b = webhook_dedupe_key({ conector: "mercadolibre", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
-    const otro_cuerpo = webhook_dedupe_key({ conector: "mercadolibre", topic: "orders_v2", resource: "/orders/123", body_text: BODY + " " });
-    const otro_canal = webhook_dedupe_key({ conector: "shopify", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
+    const a = webhook_dedupe_key({ conector: "canal-x", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
+    const b = webhook_dedupe_key({ conector: "canal-x", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
+    const otro_cuerpo = webhook_dedupe_key({ conector: "canal-x", topic: "orders_v2", resource: "/orders/123", body_text: BODY + " " });
+    const otro_canal = webhook_dedupe_key({ conector: "canal-y", topic: "orders_v2", resource: "/orders/123", body_text: BODY });
     expect(a).toBe(b);
     expect(a).not.toBe(otro_cuerpo);
     expect(a).not.toBe(otro_canal);
@@ -92,7 +92,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
   test("el mismo evento dos veces se guarda una sola vez", async () => {
     const data = new MemoryKirletDataClient();
     const handler = webhook_inbox_handler({
-      conector: "mercadolibre",
+      conector: "canal-x",
       topic: (e) => (e.body_json as { topic?: string })?.topic ?? null,
       resource: (e) => (e.body_json as { resource?: string })?.resource ?? null,
       cuenta_ext: (e) => String((e.body_json as { user_id?: number })?.user_id ?? ""),
@@ -109,7 +109,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
     const rows = await data.findMany("evento_entrante");
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
-      conector: "mercadolibre",
+      conector: "canal-x",
       topic: "orders_v2",
       resource: "/orders/123",
       cuenta_ext: "777",
@@ -122,7 +122,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
 
   test("un cuerpo distinto sí es un evento nuevo; el crudo no-JSON también se guarda", async () => {
     const data = new MemoryKirletDataClient();
-    const handler = webhook_inbox_handler({ conector: "mercadolibre" });
+    const handler = webhook_inbox_handler({ conector: "canal-x" });
     await handler(ctx_for(data, BODY));
     await handler(ctx_for(data, JSON.stringify({ topic: "items", resource: "/items/MLM1" })));
     const raw = await handler(ctx_for(data, "texto-plano-sin-json"));
@@ -141,7 +141,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
     });
     let after_calls = 0;
     const handler = webhook_inbox_handler({
-      conector: "mercadolibre",
+      conector: "canal-x",
       after_store: () => {
         after_calls += 1;
         return gate; // nunca termina hasta que la spec lo suelte
@@ -163,7 +163,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
     // Un after_store que falla tampoco tumba el 200 ya dado.
     release!();
     const failing = webhook_inbox_handler({
-      conector: "mercadolibre",
+      conector: "canal-x",
       after_store: async () => {
         throw new Error("hub no responde");
       },
@@ -176,7 +176,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
   test("verify manda: sin prueba de origen no se guarda nada (401)", async () => {
     const data = new MemoryKirletDataClient();
     const rejecting = webhook_inbox_handler({
-      conector: "shopify",
+      conector: "canal-y",
       verify: (e) => e.headers.get("x-firma") === "firma-buena",
     });
     const bad = await rejecting(ctx_for(data, BODY));
@@ -188,7 +188,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
     expect(await data.count("evento_entrante")).toBe(1);
 
     const throwing = webhook_inbox_handler({
-      conector: "shopify",
+      conector: "canal-y",
       verify: () => {
         throw new Error("firma inválida");
       },
@@ -205,7 +205,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
       }
     }
     const logs: LogRecord[] = [];
-    const handler = webhook_inbox_handler({ conector: "mercadolibre" });
+    const handler = webhook_inbox_handler({ conector: "canal-x" });
     const res = await handler(ctx_for(new FailingClient(), BODY, { logs }));
     expect(res.status).toBe(500);
     expect(logs.some((l) => String(l.message).includes("no se pudo guardar"))).toBe(true);
@@ -214,7 +214,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
   test("dedupe_key a la medida manda sobre el cuerpo", async () => {
     const data = new MemoryKirletDataClient();
     const input = input_for(BODY);
-    const opts = { conector: "mercadolibre", dedupe_key: () => "ml:orders_v2:/orders/123" };
+    const opts = { conector: "canal-x", dedupe_key: () => "ml:orders_v2:/orders/123" };
     const first = await store_webhook_event(data, opts, input);
     const second = await store_webhook_event(data, opts, input_for(JSON.stringify({ topic: "orders_v2", resource: "/orders/123", user_id: 777, extra: 1 })));
     expect(first.duplicate).toBe(false);
@@ -226,7 +226,7 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
   test("pending_webhook_events entrega los nuevos del más viejo al más nuevo", async () => {
     const data = new MemoryKirletDataClient();
     const handler = webhook_inbox_handler({
-      conector: "mercadolibre",
+      conector: "canal-x",
       now: () => "2026-12-14T00:00:00.000Z",
     });
     await handler(ctx_for(data, JSON.stringify({ n: 1 })));
@@ -242,8 +242,8 @@ describe("webhook inbox: guardar una sola vez y responder 200 al instante", () =
 describe("webhook inbox en una ruta pública servida (define_routes + public_access)", () => {
   test("POST público guarda y responde 200; el duplicado no duplica", async () => {
     const routes = define_routes({
-      "POST /canal-webhooks/mercadolibre": webhook_inbox_route({
-        conector: "mercadolibre",
+      "POST /canal-webhooks/canal-x": webhook_inbox_route({
+        conector: "canal-x",
         topic: (e) => (e.body_json as { topic?: string })?.topic ?? null,
         resource: (e) => (e.body_json as { resource?: string })?.resource ?? null,
       }),
@@ -272,9 +272,9 @@ describe("webhook inbox en una ruta pública servida (define_routes + public_acc
         headers: { "content-type": "application/json" },
         body: BODY,
       };
-      const one = await server.fetch(new Request("http://t/canal-webhooks/mercadolibre", init));
+      const one = await server.fetch(new Request("http://t/canal-webhooks/canal-x", init));
       expect(one.status).toBe(200);
-      const two = await server.fetch(new Request("http://t/canal-webhooks/mercadolibre", { ...init }));
+      const two = await server.fetch(new Request("http://t/canal-webhooks/canal-x", { ...init }));
       expect(two.status).toBe(200);
       expect(await two.json()).toEqual({ ok: true, duplicate: true });
       expect(await server.data.count("evento_entrante")).toBe(1);

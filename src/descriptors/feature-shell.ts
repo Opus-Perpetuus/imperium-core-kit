@@ -261,7 +261,7 @@ export type FeatureShellHeaderActionDescriptor = {
   refresh?: "record" | "list";
   /**
    * `data-manual-anchor` del botón (manual interactivo y `yarn flow`), p. ej.
-   * `tienda-pedido-reembolsar`. Minúsculas, dígitos, `-` y `_`.
+   * `catalogo-pedido-reembolsar`. Minúsculas, dígitos, `-` y `_`.
    */
   anchor?: string;
 };

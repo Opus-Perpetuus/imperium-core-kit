@@ -1,7 +1,7 @@
-import type { KirletManifestWidget } from "./widgets.js";
-import { webhook_inbox_table } from "./webhook-inbox.js";
-import { secret_field } from "./secret-field.js";
-import type { KirletSchemaBundle, KirletTableDecl } from "./schema.js";
+import type { KirletManifestWidget } from "@opus-perpetuus/imperium-core-kit";
+import { webhook_inbox_table } from "@opus-perpetuus/imperium-core-kit";
+import { secret_field } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletSchemaBundle, KirletTableDecl } from "@opus-perpetuus/imperium-core-kit";
 
 export const MERCADOLIBRE_TECHNICAL_ID = "subject-canal-mercadolibre";
 export const MERCADOLIBRE_SCHEMA_VERSION = 2;

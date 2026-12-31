@@ -100,7 +100,7 @@ describe("kirlet identity", () => {
       user_id: ANONYMOUS_USER_ID,
       email: ANONYMOUS_USER_ID,
       is_admin: false,
-      kirlet_id: "KIRLET-tienda",
+      kirlet_id: "KIRLET-demo",
       grants: [],
       user_type: "anonymous",
       realm: "public",

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { MemoryKirletDataClient } from "./memory-data-client.js";
-import { SchemaDdlBuilder } from "./schema.js";
-import { create_token_keyring } from "./secret-field.js";
-import { assert_connector_conformance } from "./connector-conformance.js";
+import { MemoryKirletDataClient } from "@opus-perpetuus/imperium-core-kit";
+import { SchemaDdlBuilder } from "@opus-perpetuus/imperium-core-kit";
+import { create_token_keyring } from "@opus-perpetuus/imperium-core-kit";
+import { assert_connector_conformance } from "@opus-perpetuus/imperium-core-kit";
 import { ConectorAmazon, type AmazonFetch, type LectorSqs, type MensajeSqs } from "./amazon-conector.js";
 import {
   ENV_AMAZON,

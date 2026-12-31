@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import type { KirletDataClient, DomainRow } from "./data-client.js";
-import { MemoryKirletDataClient } from "./memory-data-client.js";
-import type { KirletCtx } from "./define-module.js";
-import { json_response, new_id } from "./http.js";
-import { store_webhook_event, webhook_dedupe_key, type WebhookEventInput } from "./webhook-inbox.js";
-import { create_token_keyring, decrypt_token, encrypt_token, type TokenKeyring } from "./secret-field.js";
+import type { KirletDataClient, DomainRow } from "@opus-perpetuus/imperium-core-kit";
+import { MemoryKirletDataClient } from "@opus-perpetuus/imperium-core-kit";
+import type { KirletCtx } from "@opus-perpetuus/imperium-core-kit";
+import { json_response, new_id } from "@opus-perpetuus/imperium-core-kit";
+import { store_webhook_event, webhook_dedupe_key, type WebhookEventInput } from "@opus-perpetuus/imperium-core-kit";
+import { create_token_keyring, decrypt_token, encrypt_token, type TokenKeyring } from "@opus-perpetuus/imperium-core-kit";
 import type {
   CapacidadesConector,
   ConectorCanal,
@@ -13,7 +13,7 @@ import type {
   PedidoNormalizado,
   ProductoNormalizado,
   ResultadoPush,
-} from "./connector-contract.js";
+} from "@opus-perpetuus/imperium-core-kit";
 import { mercadolibre_schema_bundle } from "./mercadolibre-schema.js";
 import {
   API_ML,

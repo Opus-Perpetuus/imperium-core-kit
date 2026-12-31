@@ -86,17 +86,17 @@ describe("cifrado de tokens (AES-256-GCM con key_id)", () => {
 
 describe("llave por entorno (CANAL_<SLUG>_TOKEN_KEY)", () => {
   test("deriva el nombre desde el slug", () => {
-    expect(token_key_env_name("mercadolibre")).toBe("CANAL_MERCADOLIBRE_TOKEN_KEY");
-    expect(token_key_env_name("tienda-propia")).toBe("CANAL_TIENDA_PROPIA_TOKEN_KEY");
+    expect(token_key_env_name("canal-x")).toBe("CANAL_CANAL_X_TOKEN_KEY");
+    expect(token_key_env_name("catalogo-propio")).toBe("CANAL_CATALOGO_PROPIO_TOKEN_KEY");
   });
 
   test("lee la llave actual y las anteriores de la ventana de rotación", () => {
     const ring = token_keyring_from_env({
-      slug: "mercadolibre",
+      slug: "canal-x",
       env: {
-        CANAL_MERCADOLIBRE_TOKEN_KEY: MAT_V2,
-        CANAL_MERCADOLIBRE_TOKEN_KEY_ID: "v2",
-        CANAL_MERCADOLIBRE_TOKEN_KEYS: JSON.stringify({ v1: MAT_V1 }),
+        CANAL_CANAL_X_TOKEN_KEY: MAT_V2,
+        CANAL_CANAL_X_TOKEN_KEY_ID: "v2",
+        CANAL_CANAL_X_TOKEN_KEYS: JSON.stringify({ v1: MAT_V1 }),
       },
     });
     expect(ring.current_key_id).toBe("v2");
@@ -106,12 +106,12 @@ describe("llave por entorno (CANAL_<SLUG>_TOKEN_KEY)", () => {
   });
 
   test("sin la variable de entorno falla nombrándola, sin filtrar valores", () => {
-    expect(() => token_keyring_from_env({ slug: "mercadolibre", env: {} })).toThrow(
-      "Falta CANAL_MERCADOLIBRE_TOKEN_KEY",
+    expect(() => token_keyring_from_env({ slug: "canal-x", env: {} })).toThrow(
+      "Falta CANAL_CANAL_X_TOKEN_KEY",
     );
     expect(() =>
-      token_keyring_from_env({ slug: "mercadolibre", env: { CANAL_MERCADOLIBRE_TOKEN_KEYS: "no-json" } }),
-    ).toThrow("CANAL_MERCADOLIBRE_TOKEN_KEYS no es JSON válido");
+      token_keyring_from_env({ slug: "canal-x", env: { CANAL_CANAL_X_TOKEN_KEYS: "no-json" } }),
+    ).toThrow("CANAL_CANAL_X_TOKEN_KEYS no es JSON válido");
   });
 });
 

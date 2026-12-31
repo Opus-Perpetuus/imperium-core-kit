@@ -2,7 +2,7 @@
  * productSet agrupa por familia. Los atributos (tela, color, talla) son las opciones
  * y cada producto es una variante. El precio sale en pesos enteros.
  */
-import type { ProductoNormalizado } from "./connector-contract.js";
+import type { ProductoNormalizado } from "@opus-perpetuus/imperium-core-kit";
 import { errores_usuario, shopify_graphql, ShopifyApiError, type ShopifyFetch } from "./shopify-graphql.js";
 
 const NOMBRES_OPCION: Record<string, string> = {

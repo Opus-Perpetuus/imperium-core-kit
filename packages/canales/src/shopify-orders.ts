@@ -2,7 +2,7 @@
  * Pedido de Shopify → pedido normalizado del contrato. La calle no entra en
  * `comprador_min`: se devuelve aparte para cifrarla antes de guardarla.
  */
-import type { PedidoNormalizado } from "./connector-contract.js";
+import type { PedidoNormalizado } from "@opus-perpetuus/imperium-core-kit";
 import { shopify_graphql, ShopifyApiError, type ShopifyFetch } from "./shopify-graphql.js";
 
 export type PedidoShopify = PedidoNormalizado & {

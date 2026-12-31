@@ -213,7 +213,7 @@ describe("validate_kirlet_manifest", () => {
     const result = validate_kirlet_manifest({
       ...hr_manifest_0_3,
       public: {
-        files: [{ resourcePrefix: "kirlet.tienda.product", access: "anonymous" }],
+        files: [{ resourcePrefix: "kirlet.demo.product", access: "anonymous" }],
       },
     });
     expect(result.ok).toBe(false);
@@ -574,7 +574,7 @@ describe("leaf del manifiesto", () => {
   });
 
   test("un segmento reservado o con / inicial no es hoja", () => {
-    for (const path of ["login", "tienda", "m", "/envio-revision", "api/health"]) {
+    for (const path of ["login", "admin", "m", "/envio-revision", "api/health"]) {
       const result = validate_kirlet_manifest(
         vehiculos_leaf({ kind: "crud", appBase: "envio-revision" }, path),
       );

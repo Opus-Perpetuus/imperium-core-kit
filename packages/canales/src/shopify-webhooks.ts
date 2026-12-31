@@ -3,7 +3,7 @@
  * No llama a la Admin API. El tópico se clasifica después, en el job.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { webhook_dedupe_key, webhook_inbox_route, type WebhookInboxRoute } from "./webhook-inbox.js";
+import { webhook_dedupe_key, webhook_inbox_route, type WebhookInboxRoute } from "@opus-perpetuus/imperium-core-kit";
 
 export const TOPICOS_SHOPIFY = [
   "orders/create",

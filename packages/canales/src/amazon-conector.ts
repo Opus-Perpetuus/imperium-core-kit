@@ -3,10 +3,10 @@
  * Una app por cliente: client_id y client_secret solo entran por config,
  * que en producción sale del entorno del contenedor.
  */
-import type { KirletDataClient, DomainRow } from "./data-client.js";
-import { new_id } from "./http.js";
-import { encrypt_token, decrypt_token, mask_secret_row, type TokenKeyring } from "./secret-field.js";
-import { pending_webhook_events, store_webhook_event } from "./webhook-inbox.js";
+import type { KirletDataClient, DomainRow } from "@opus-perpetuus/imperium-core-kit";
+import { new_id } from "@opus-perpetuus/imperium-core-kit";
+import { encrypt_token, decrypt_token, mask_secret_row, type TokenKeyring } from "@opus-perpetuus/imperium-core-kit";
+import { pending_webhook_events, store_webhook_event } from "@opus-perpetuus/imperium-core-kit";
 import type {
   CapacidadesConector,
   ConectorCanal,
@@ -14,7 +14,7 @@ import type {
   ItemStock,
   ProductoNormalizado,
   ResultadoPush,
-} from "./connector-contract.js";
+} from "@opus-perpetuus/imperium-core-kit";
 import {
   AmazonCanalError,
   abrir_state,

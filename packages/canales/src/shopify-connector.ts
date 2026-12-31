@@ -10,7 +10,7 @@ import type {
   PedidoNormalizado,
   ProductoNormalizado,
   ResultadoPush,
-} from "./connector-contract.js";
+} from "@opus-perpetuus/imperium-core-kit";
 import { normalizar_shop, shopify_app_env, type ShopifyAppEnv, type ShopifyFetch } from "./shopify-env.js";
 import {
   CandadoPorCuenta,

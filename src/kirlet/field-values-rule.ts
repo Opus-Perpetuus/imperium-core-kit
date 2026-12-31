@@ -91,7 +91,7 @@ const BARE_PERSON = new Set([
 ]);
 /**
  * Recursos cuyas filas son personas: ahí `nombre`/`name` también es PII. Se mira
- * el último segmento del recurso: `citizen-report-problem` o
+ * el último segmento del recurso: `catalog-problem` o
  * `violation-user-id-type` son catálogos, no personas.
  */
 const PERSON_RESOURCE_RE =

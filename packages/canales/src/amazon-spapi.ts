@@ -3,7 +3,7 @@
  * El `fetch` lo inyecta el conector: aquí no hay red.
  */
 import { createHash, createHmac } from "node:crypto";
-import type { PedidoNormalizado, ProductoNormalizado } from "./connector-contract.js";
+import type { PedidoNormalizado, ProductoNormalizado } from "@opus-perpetuus/imperium-core-kit";
 import { AmazonCanalError } from "./amazon-lwa.js";
 import { MARKETPLACE_AMAZON_MX } from "./amazon-schema.js";
 

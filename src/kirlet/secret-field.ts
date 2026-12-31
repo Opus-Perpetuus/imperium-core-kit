@@ -114,7 +114,7 @@ export function token_keyring_from_env(opts?: {
   const env_name = opts?.env_name ?? (opts?.slug ? token_key_env_name(opts.slug) : "");
   if (!env_name) {
     throw new TokenCipherError(
-      "Falta indicar slug o env_name para leer la llave del token (p. ej. slug «mercadolibre» → CANAL_MERCADOLIBRE_TOKEN_KEY).",
+      "Falta indicar slug o env_name para leer la llave del token (p. ej. slug «canal-x» → CANAL_CANAL_X_TOKEN_KEY).",
     );
   }
   const keys_name = `${env_name}S`;

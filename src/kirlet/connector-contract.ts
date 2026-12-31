@@ -16,7 +16,7 @@ export const RUTAS_CONECTOR = {
   invoice: "POST /connector/invoice",
 } as const;
 
-/** Una app de la tienda por cliente: el tenant registra la suya. Sin broker. */
+/** Una app del canal por cliente: el tenant registra la suya. Sin broker. */
 export const OAUTH_CANAL = "app_por_cliente" as const;
 
 export type CapacidadesConector = {
